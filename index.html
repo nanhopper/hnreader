@@ -22,6 +22,10 @@
       --text-muted: #8b949e;
       --heading: #f0f3f6;
       --focus: #58a6ff;
+      --positive: #3fb950;
+      --positive-soft: rgba(63, 185, 80, 0.12);
+      --caution: #d29922;
+      --caution-soft: rgba(210, 153, 34, 0.12);
       --radius: 10px;
       --content-width: 780px;
     }
@@ -41,6 +45,10 @@
       --text-muted: #57606a;
       --heading: #1f2328;
       --focus: #0969da;
+      --positive: #1a7f37;
+      --positive-soft: rgba(26, 127, 55, 0.09);
+      --caution: #9a6700;
+      --caution-soft: rgba(154, 103, 0, 0.09);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -186,6 +194,7 @@
     .formula-stack {
       margin: 16px 0 14px;
       overflow-x: auto;
+      overflow-y: hidden;
     }
 
     /* Three tiers: the score, the three parts it subtracts, and the helpers
@@ -376,6 +385,293 @@
       font-size: 0.8rem;
     }
 
+    .engine-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin: 18px 0 6px;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .engine-copy {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .engine-title {
+      margin: 0;
+      color: var(--heading);
+      font-size: 0.82rem;
+      font-weight: 650;
+    }
+
+    .engine-sub {
+      margin: 2px 0 0;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .engine-switch {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      background: var(--surface-raised);
+    }
+
+    .engine-switch .segment-label {
+      min-height: 32px;
+      padding-inline: 13px;
+      font-size: 0.76rem;
+    }
+
+    .engine-switch .segment-label + input + .segment-label { border-left: 0; }
+
+    .engine-switch input:checked + .segment-label {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: none;
+    }
+
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .lens-grid { grid-template-columns: 1fr; }
+    }
+
+    .lens-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .lens-card-title {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 4px;
+      color: var(--heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .lens-card-title.ember-tone { color: var(--accent); }
+    .lens-card-title.craft-tone { color: var(--positive); }
+
+    .lens-card p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .explainer-switch {
+      margin-bottom: 14px;
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    .explainer-switch .segment-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding-inline: 14px;
+      font-size: 0.78rem;
+    }
+
+    .explainer-switch .segment-label + input + .segment-label { border-left: 0; }
+
+    #explainer-ember:checked + .segment-label {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: none;
+    }
+
+    #explainer-craft:checked + .segment-label {
+      background: var(--positive);
+      color: var(--accent-contrast);
+      box-shadow: none;
+    }
+
+    .explainer-pane[hidden] { display: none; }
+
+    .formula-headline.craft-headline {
+      border-color: color-mix(in srgb, var(--positive) 40%, var(--border));
+    }
+
+    .counterfactual-panel {
+      margin-top: 16px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    .counterfactual-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .counterfactual-summary {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .diff-stat {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .diff-stat.gain {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border: 1px solid color-mix(in srgb, var(--positive) 40%, var(--border));
+    }
+
+    .diff-stat.drop {
+      background: var(--caution-soft);
+      color: var(--caution);
+      border: 1px solid color-mix(in srgb, var(--caution) 40%, var(--border));
+    }
+
+    .diff-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+      margin-top: 11px;
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+    }
+
+    .diff-col-title {
+      margin: 0 0 6px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .diff-list {
+      display: grid;
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .diff-item {
+      display: grid;
+      gap: 2px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface-raised);
+      font-size: 0.76rem;
+    }
+
+    .diff-item a {
+      color: var(--heading);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .diff-item a:hover { color: var(--accent); text-decoration: underline; }
+
+    .diff-item-meta {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .taste-arena {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .taste-arena[hidden], .diff-columns[hidden] { display: none; }
+
+    .taste-prompt {
+      margin: 0 0 9px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .taste-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px;
+    }
+
+    .taste-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-raised);
+    }
+
+    .taste-card-title {
+      color: var(--heading);
+      font-size: 0.85rem;
+      font-weight: 650;
+      text-decoration: none;
+      line-height: 1.35;
+    }
+
+    .taste-card-title:hover { color: var(--accent); text-decoration: underline; }
+
+    .taste-card-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .taste-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .taste-tally {
+      margin-left: auto;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
     /* Parameter names are long enough that two columns stop working early. */
     @media (max-width: 620px) {
       .formula-terms { grid-template-columns: 1fr; }
@@ -433,12 +729,6 @@
     }
 
     .mode-switch .segment-label + input + .segment-label { border-left: 0; }
-
-    .mode-switch input:checked + .segment-label {
-      background: var(--accent);
-      color: var(--accent-contrast);
-      box-shadow: none;
-    }
 
     .control-group {
       margin: 0;
@@ -502,6 +792,18 @@
       background: var(--accent-soft);
       color: var(--accent);
       box-shadow: inset 0 -2px var(--accent);
+    }
+
+    .mode-switch input:checked + .segment-label {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: none;
+    }
+
+    #mode-craft:checked + .segment-label {
+      background: var(--positive);
+      color: var(--accent-contrast);
+      box-shadow: none;
     }
 
     /* Timeframe and the thresholds are ordered scales, not arbitrary choices.
@@ -702,6 +1004,24 @@
       color: var(--accent);
     }
 
+    .ember-pill.craft-pill.flagged {
+      border-color: var(--positive);
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .rescued-pill {
+      padding: 1px 8px;
+      border: 1px dashed color-mix(in srgb, var(--positive) 50%, var(--border));
+      border-radius: 999px;
+      color: var(--positive);
+      font-size: 0.7rem;
+      font-weight: 650;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      cursor: help;
+    }
+
     /* Comments mode: flags what the Ember floor would have kept off the list. */
     .missed-pill {
       padding: 1px 8px;
@@ -712,6 +1032,85 @@
       font-weight: 650;
       white-space: nowrap;
       cursor: help;
+    }
+
+    .scp-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 0 7px;
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--border));
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.69rem;
+      font-weight: 650;
+      white-space: nowrap;
+      cursor: help;
+    }
+
+    .pulse-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-raised);
+      color: var(--text-muted);
+      cursor: help;
+    }
+
+    .pulse-chip.buzzing {
+      border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
+      color: var(--accent);
+    }
+
+    .pulse-svg {
+      width: 48px;
+      height: 12px;
+      display: block;
+      overflow: visible;
+    }
+
+    .xray-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 1px 7px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: help;
+    }
+
+    .xray-pill.agora {
+      border-color: color-mix(in srgb, var(--positive) 45%, var(--border));
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .xray-pill.trench {
+      border-color: color-mix(in srgb, var(--caution) 45%, var(--border));
+      background: var(--caution-soft);
+      color: var(--caution);
+    }
+
+    .xray-pill.merged {
+      border-style: dashed;
+    }
+
+    a.xray-pill.merged {
+      cursor: pointer;
+    }
+
+    a.xray-pill.merged:hover {
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
     .action-bar {
@@ -848,6 +1247,7 @@
     }
 
     @media (max-width: 440px) {
+      .mode-switch .segment-label { padding-inline: 11px; }
       .story-card { padding: 15px; }
       .action-bar { flex-wrap: wrap; }
       .story-action { flex: 1; }
@@ -875,8 +1275,31 @@
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Use light theme" title="Change theme">☀</button>
     </div>
     <details class="formula-panel">
-      <summary class="formula-toggle"><svg class="formula-chevron" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 2.5 11 8l-5.5 5.5-1.4-1.4L8.2 8 4.1 3.9z" /></svg>How Ember works</summary>
+      <summary class="formula-toggle"><svg class="formula-chevron" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 2.5 11 8l-5.5 5.5-1.4-1.4L8.2 8 4.1 3.9z" /></svg>How Ember &amp; Craft work</summary>
       <div class="formula-body">
+        <div class="lens-grid">
+          <div class="lens-card">
+            <div class="lens-card-title ember-tone"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.6 4.6h12.8l6.4 8L16 28.4 3.2 12.6z" opacity=".32" /><path d="M9.6 4.6h12.8l-3.2 8h-6.4z" /><path d="M12.8 12.6 16 28.4l3.2-15.8z" opacity=".8" /></svg>Ember — Conversations</div>
+            <p>Daily driver for broad HN discussions. Rewards endorsement and independent root voices while damping flamewars (<b>v2</b> active by default; <b>v1</b> available below).</p>
+          </div>
+          <div class="lens-card">
+            <div class="lens-card-title craft-tone"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 3l3.6 9.4L29 16l-9.4 3.6L16 29l-3.6-9.4L3 16l9.4-3.6z" opacity=".9" /></svg>Craft — Quiet Artifacts</div>
+            <p>Orthogonal read-through lens (~4&#215; shorter feed). Surfaces technical repos, demos, papers, and essays where builders upvote rather than debate.</p>
+          </div>
+          <div class="lens-card">
+            <div class="lens-card-title">Comments — Raw Audit</div>
+            <p>Unopinionated comment-count sort. Tags stories below your Ember floor with <b>Ember hid this</b> so you can verify what the score left out.</p>
+          </div>
+        </div>
+
+        <div class="segmented-control explainer-switch" style="--segments: 2" role="radiogroup" aria-label="Scoring lens details">
+          <input id="explainer-ember" name="explainerLens" type="radio" value="ember" checked />
+          <label class="segment-label" for="explainer-ember"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.6 4.6h12.8l6.4 8L16 28.4 3.2 12.6z" opacity=".32" /><path d="M9.6 4.6h12.8l-3.2 8h-6.4z" /><path d="M12.8 12.6 16 28.4l3.2-15.8z" opacity=".8" /></svg>Ember formula &amp; lab</label>
+          <input id="explainer-craft" name="explainerLens" type="radio" value="craft" />
+          <label class="segment-label" for="explainer-craft"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 3l3.6 9.4L29 16l-9.4 3.6L16 29l-3.6-9.4L3 16l9.4-3.6z" opacity=".9" /></svg>Craft formula &amp; X-Ray</label>
+        </div>
+
+        <div class="explainer-pane" id="explainer-pane-ember">
         <p>Ember estimates how much attention a story will end up deserving, then subtracts what looks like noise rather than interest. Scores are absolute and logarithmic: the same number means the same thing in every timeframe. Before penalties, each <b>+1</b> is an e-fold increase in the weighted reception index; when points and comments grow together, that is roughly 1.95&#215; both.</p>
 
         <div class="formula-stack">
@@ -975,8 +1398,21 @@
           <dt class="sub">heat threshold</dt><dd class="sub">The expected discussion ratio. Ask HN uses a 1.75&#215; baseline because participation is the format rather than evidence of a pile-on.</dd>
           <dt class="sub">damping</dt><dd class="sub">A high ratio only means pile-on while few people have endorsed the story. Once many have, the same ratio describes a widely approved but divisive piece, so the penalty shrinks. Floored at 0.5 so endorsement can forgive at most half the penalty and extra heat still lowers the score.</dd>
           <dt class="sub">points, comments</dt><dd class="sub">What the story has collected so far.</dd>
-          <dt class="sub">age</dt><dd class="sub">Hours since it was posted.</dd>
+          <dt class="sub">age</dt><dd class="sub">Hours since reaching the front page (rescued via global item-ID clock for Second-Chance Pool stories, otherwise submission age).</dd>
         </dl>
+
+        <div class="engine-row">
+          <div class="engine-copy">
+            <p class="engine-title">Scoring engine</p>
+            <p class="engine-sub" id="engine-sub">Ember v2 (smooth heat curve, root-breadth bonus, consensus stub guard &amp; gentler staleness) is active by default; switch to v1 or run a blind taste check anytime.</p>
+          </div>
+          <div class="segmented-control engine-switch" style="--segments: 2" role="radiogroup" aria-label="Scoring engine">
+            <input id="engine-v2" name="emberEngine" type="radio" value="v2" checked />
+            <label class="segment-label" for="engine-v2">Ember v2</label>
+            <input id="engine-v1" name="emberEngine" type="radio" value="v1" />
+            <label class="segment-label" for="engine-v1">Ember v1 (legacy)</label>
+          </div>
+        </div>
 
         <p class="formula-heading">Parameters</p>
         <div class="param-list">
@@ -1022,6 +1458,15 @@
           </div>
         </div>
 
+        <div class="counterfactual-panel" id="counterfactual-panel">
+          <div class="counterfactual-head">
+            <div class="counterfactual-summary" id="counterfactual-summary"></div>
+            <button class="param-reset" id="taste-toggle" type="button" aria-expanded="false">Blind A/B taste check</button>
+          </div>
+          <div class="diff-columns" id="diff-columns" hidden></div>
+          <div class="taste-arena" id="taste-arena" hidden></div>
+        </div>
+
         <div class="param-footer">
           <button class="param-reset" id="param-reset" type="button">Reset to defaults</button>
           <span class="formula-note">Applied on release, and written to the URL so a tuned setup stays shareable. The bare numbers in the formula are fixed. Comments mode shows you what these settings are leaving out.</span>
@@ -1029,6 +1474,74 @@
         <div class="miss-tools">
           <button class="param-reset" id="miss-share" type="button">Share marked misses</button>
           <span class="miss-summary" id="miss-summary">Mark hidden stories in Comments mode, then share a small JSON file when convenient.</span>
+        </div>
+        </div>
+
+        <div class="explainer-pane" id="explainer-pane-craft" hidden>
+          <p><b>Craft</b> answers a separate curation question from Ember: <i>which primary technical artifacts did builders quietly read, star, and upvote without getting pulled into a debate?</i> Scores are calibrated onto the same <b>7.5+</b> to <b>9.5+</b> ladder (<b>9.5+</b> earns <b>pure craft</b>), and quiet gems hidden below your active Ember floor carry a green <b>rescued</b> pill. Participatory <i>Ask HN</i> and <i>Tell HN</i> threads belong in Ember and score <b>0</b> here.</p>
+
+          <div class="formula-stack">
+            <div class="formula-headline craft-headline">
+              <math display="block">
+                <mrow>
+                  <mi>Craft</mi><mo>=</mo>
+                  <mo>(</mo><mi>reception</mi><mo>+</mo><mi>prior</mi><mo>&#8722;</mo><mi>chatter</mi><mo>&#8722;</mo><mi>depth</mi><mo>)</mo>
+                  <mo>&#8901;</mo><mi>gate</mi>
+                </mrow>
+              </math>
+            </div>
+
+            <div class="formula-group">
+              <p class="formula-group-label">Where</p>
+              <div class="formula-rows">
+                <math display="block">
+                  <mrow>
+                    <mi>reception</mi><mo>=</mo>
+                    <mn>0.92</mn><mo>&#8901;</mo><mi>ln</mi><mo>(</mo><mi>tempered</mi><mo>+</mo><mn>1</mn><mo>)</mo>
+                    <mo>+</mo><mn>0.56</mn><mo>&#8901;</mo><mi>ln</mi><mo>(</mo><mi>roots</mi><mo>+</mo><mn>1</mn><mo>)</mo>
+                    <mo>+</mo><mn>2.12</mn>
+                  </mrow>
+                </math>
+
+                <math display="block">
+                  <mrow>
+                    <mi>chatter</mi><mo>=</mo><mn>2.5</mn><mo>&#8901;</mo>
+                    <mi>softplus</mi><mo>(</mo><mi>ln</mi><mo>(</mo><mfrac><mi>ratio</mi><mn>0.24</mn></mfrac><mo>)</mo><mo>)</mo>
+                  </mrow>
+                </math>
+
+                <math display="block">
+                  <mrow>
+                    <mi>depth</mi><mo>=</mo><mn>2.0</mn><mo>&#8901;</mo>
+                    <mi>softplus</mi><mo>(</mo><mi>ln</mi><mo>(</mo><mfrac><mrow><mi>comments</mi><mo>/</mo><mi>roots</mi></mrow><mn>2.1</mn></mfrac><mo>)</mo><mo>)</mo>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+
+            <div class="formula-group formula-group-minor">
+              <div class="formula-rows">
+                <math display="block">
+                  <mrow>
+                    <mi>tempered</mi><mo>=</mo>
+                    <mfrac><mrow><mn>900</mn><mo>&#8901;</mo><mi>points</mi></mrow><mrow><mi>points</mi><mo>+</mo><mn>900</mn></mrow></mfrac>
+                    <mo>+</mo><mn>0.25</mn><mo>&#8901;</mo><mi>points</mi>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <p class="formula-heading">Signals &amp; Thread X-Ray</p>
+          <dl class="formula-terms">
+            <dt>reception</dt><dd>Combines age-projected <span class="sub">tempered</span> points with independent root voices (<span class="sub">roots</span>). Softening viral runaway past ~900 points lets a 250-point compiler, shader, or hardware <i>Show HN</i> compete fairly with a 3,000-point platform controversy.</dd>
+            <dt>chatter</dt><dd>Starts discounting once comments-per-point pass 0.24 — rewarding pieces readers study and bookmark over topics that trigger rapid-fire commentary.</dd>
+            <dt>depth</dt><dd>Compares total comments against independent top-level roots (<code>story.children</code>). Forty independent builder notes (<b>1.3&#215; wide</b>) score cleanly; forty back-and-forth replies inside six argument chains (<b>6.7&#215; deep</b>) are penalized.</dd>
+            <dt>prior</dt><dd>Adds <b>+0.55</b> for code repos, research archives, interactive demos, <code>.edu</code>, <code>[pdf]</code>, and <i>Show HN</i>; subtracts <b>&#8722;1.45</b> for breaking-news wire domains, social feeds, and <code>.gov</code> policy links, plus <b>&#8722;0.55</b> for rhetorical question headlines.</dd>
+            <dt>gate</dt><dd>Smoothly suppresses moderator-merged duplicate stubs (e.g. 1,700 points with 4 stray comments) while letting young Show HNs surface immediately.</dd>
+            <dt class="sub">Item-ID Clock</dt><dd class="sub">Hacker News assigns one global monotonically increasing integer ID to every story and comment. Interpolating a story's root-comment IDs against already-loaded story timestamps reconstructs comment arrival times (~14 s median precision, zero extra API calls) to render 12-bin pulse sparklines, <b>wide</b> / <b>deep</b> / <b>merged</b> pills, and Second-Chance Pool front-page rescues (<b>&#9889; front page Xh ago</b>).</dd>
+            <dt class="sub">Shared knobs</dt><dd class="sub"><span class="param">emberMaturity</span> (early accumulation time constant) and <span class="param">emberBar</span> (<b>pure craft</b> badge bar) from the Ember tab apply here as well.</dd>
+          </dl>
         </div>
       </div>
     </details>
@@ -1042,9 +1555,11 @@
     <form class="filter-inner" id="filter-form">
       <fieldset class="control-group mode-group">
         <legend>Mode</legend>
-        <div class="segmented-control mode-switch" style="--segments: 2">
+        <div class="segmented-control mode-switch" style="--segments: 3">
           <input id="mode-ember" name="mode" type="radio" value="ember" />
           <label class="segment-label" for="mode-ember" title="Maturity-adjusted score that rewards discussion but penalises pile-ons"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.6 4.6h12.8l6.4 8L16 28.4 3.2 12.6z" opacity=".32" /><path d="M9.6 4.6h12.8l-3.2 8h-6.4z" /><path d="M12.8 12.6 16 28.4l3.2-15.8z" opacity=".8" /></svg>Ember</label>
+          <input id="mode-craft" name="mode" type="radio" value="craft" />
+          <label class="segment-label" for="mode-craft" title="Quiet technical builds, repos, papers, and essays — filters out debate trenches and breaking-news chatter"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 3l3.6 9.4L29 16l-9.4 3.6L16 29l-3.6-9.4L3 16l9.4-3.6z" opacity=".9" /></svg>Craft</label>
           <input id="mode-comments" name="mode" type="radio" value="comments" />
           <label class="segment-label" for="mode-comments" title="Raw comment count, for auditing what Ember left out">Comments</label>
         </div>
@@ -1063,7 +1578,7 @@
         </div>
       </fieldset>
       <fieldset class="control-group" id="group-ember">
-        <legend>Minimum Ember</legend>
+        <legend id="legend-score">Minimum Ember</legend>
         <div class="segmented-control ladder" style="--segments: 5">
           <input id="ember-0" name="minEmber" type="radio" value="0" />
           <label class="segment-label" for="ember-0">Any</label>
@@ -1104,6 +1619,7 @@
   </footer>
 
   <template id="ember-mark-template"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.6 4.6h12.8l6.4 8L16 28.4 3.2 12.6z" opacity=".32" /><path d="M9.6 4.6h12.8l-3.2 8h-6.4z" /><path d="M12.8 12.6 16 28.4l3.2-15.8z" opacity=".8" /></svg></template>
+  <template id="craft-mark-template"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 3l3.6 9.4L29 16l-9.4 3.6L16 29l-3.6-9.4L3 16l9.4-3.6z" opacity=".9" /></svg></template>
 
   <script>
     const READ_KEY = 'hn_read_stories';
@@ -1145,6 +1661,22 @@
     const EMBER_ENDORSEMENT_FLOOR = 0.5;
     const EMBER_STALENESS_WEIGHT = 0.25;
     const EMBER_STALENESS_GRACE_HOURS = 24;
+    const EMBER_V2_SCALE_OFFSET = 0.21;
+    const EMBER_V2_ENDORSEMENT_FLOOR = 0.45;
+    const ITEM_CLOCK_FALLBACK_SEC_PER_ID = 6.2;
+    const SECOND_CHANCE_MIN_LAG_HOURS = 14;
+    const CRAFT_SCALE_OFFSET = 2.12;
+    const CRAFT_WIRE_DOMAINS = new Set([
+      'nytimes.com', 'wsj.com', 'reuters.com', 'bloomberg.com', 'bbc.com', 'bbc.co.uk',
+      'theguardian.com', 'washingtonpost.com', 'cnbc.com', 'ft.com', 'apnews.com',
+      'politico.com', 'axios.com', 'cnn.com', 'npr.org', 'forbes.com', 'businessinsider.com',
+      'fortune.com', 'theverge.com', 'techcrunch.com', 'wired.com', 'engadget.com',
+      'gizmodo.com', '9to5mac.com', 'macrumors.com', 'twitter.com', 'x.com', 'reddit.com',
+      'bsky.app', 'threads.net', 'youtube.com', 'youtu.be', 'newyorker.com', 'theatlantic.com',
+      'tandfonline.com'
+    ]);
+    const CRAFT_WIRE_SUFFIXES = [...CRAFT_WIRE_DOMAINS].map(domain => `.${domain}`);
+    const SVG_NS = 'http://www.w3.org/2000/svg';
 
     // The API returns at most 1,000 hits, newest first, so an unfiltered long
     // window would silently drop its older half. These floors keep every
@@ -1165,9 +1697,15 @@
       isLoading: false,
       isTruncated: false,
       hits: [],
+      clockHits: [],
       requestId: 0,
       controller: null,
+      engine: 'v2',
       ember: { ...EMBER_DEFAULTS },
+      previewEmber: null,
+      tasteOpen: false,
+      tasteIndex: 0,
+      tasteTally: { v2: 0, v1: 0, tie: 0 },
       missShareError: ''
     };
 
@@ -1180,15 +1718,31 @@
       list: document.getElementById('story-list'),
       theme: document.getElementById('theme-toggle'),
       groupEmber: document.getElementById('group-ember'),
+      legendScore: document.getElementById('legend-score'),
       groupComments: document.getElementById('group-comments'),
+      engineV1: document.getElementById('engine-v1'),
+      engineV2: document.getElementById('engine-v2'),
+      explainerEmber: document.getElementById('explainer-ember'),
+      explainerCraft: document.getElementById('explainer-craft'),
+      explainerPaneEmber: document.getElementById('explainer-pane-ember'),
+      explainerPaneCraft: document.getElementById('explainer-pane-craft'),
+      counterfactualSummary: document.getElementById('counterfactual-summary'),
+      diffColumns: document.getElementById('diff-columns'),
+      tasteToggle: document.getElementById('taste-toggle'),
+      tasteArena: document.getElementById('taste-arena'),
       paramReset: document.getElementById('param-reset'),
       missShare: document.getElementById('miss-share'),
       missSummary: document.getElementById('miss-summary'),
-      emberMark: document.getElementById('ember-mark-template')
+      emberMark: document.getElementById('ember-mark-template'),
+      craftMark: document.getElementById('craft-mark-template')
     };
 
     function emberMark() {
       return elements.emberMark.content.firstElementChild.cloneNode(true);
+    }
+
+    function craftMark() {
+      return elements.craftMark.content.firstElementChild.cloneNode(true);
     }
 
     // The constants are tunable per URL, so the explanation panel reads them
@@ -1200,7 +1754,11 @@
         const slider = document.getElementById(`slider-${key}`);
         if (slider) slider.value = String(emberToSlider(key, state.ember[key]));
       });
-      const untouched = Object.keys(EMBER_DEFAULTS)
+      if (elements.engineV1 && elements.engineV2) {
+        elements.engineV1.checked = state.engine === 'v1';
+        elements.engineV2.checked = state.engine !== 'v1';
+      }
+      const untouched = state.engine === 'v2' && Object.keys(EMBER_DEFAULTS)
         .every(key => state.ember[key] === EMBER_DEFAULTS[key]);
       elements.paramReset.disabled = untouched;
     }
@@ -1228,17 +1786,23 @@
     // and the story list off the critical path of every intermediate value.
     function previewEmberParam(slider) {
       const key = slider.dataset.ember;
+      const nextValue = sliderToEmber(key, slider.value);
       const slot = document.getElementById(`formula-${key}`);
-      if (slot) slot.textContent = String(sliderToEmber(key, slider.value));
+      if (slot) slot.textContent = String(nextValue);
+      state.previewEmber = { ...(state.previewEmber || state.ember), [key]: nextValue };
+      updateCounterfactualPanel();
     }
 
     function commitEmberParam(slider) {
       const key = slider.dataset.ember;
+      state.previewEmber = null;
       applyEmberConfig({ ...state.ember, [key]: sliderToEmber(key, slider.value) });
     }
 
-    function applyEmberConfig(config) {
+    function applyEmberConfig(config, nextEngine = state.engine) {
       state.ember = config;
+      state.engine = nextEngine === 'v2' ? 'v2' : 'v1';
+      state.previewEmber = null;
       const filters = getFilters();
       saveFilters(filters);
       syncFormulaConstants();
@@ -1389,6 +1953,173 @@
       return config;
     }
 
+    function readEmberEngine() {
+      const params = new URLSearchParams(location.search);
+      const saved = readStoredObject(EMBER_KEY);
+      const raw = params.get('emberEngine') || saved.engineExplicit;
+      return raw === 'v1' ? 'v1' : 'v2';
+    }
+
+    function buildItemClock(hits, nowSeconds) {
+      const pairs = [];
+      for (const hit of hits || []) {
+        const id = Number(hit && hit.objectID);
+        const ts = Number(hit && hit.created_at_i);
+        if (Number.isFinite(id) && id > 0 && Number.isFinite(ts) && ts > 0) {
+          pairs.push({ id, ts: Math.min(ts, nowSeconds) });
+        }
+      }
+      pairs.sort((a, b) => a.id - b.id);
+      const ids = [];
+      const times = [];
+      for (const pair of pairs) {
+        if (ids.length && ids[ids.length - 1] === pair.id) continue;
+        ids.push(pair.id);
+        const prevTs = times.length ? times[times.length - 1] : 0;
+        times.push(Math.max(prevTs, pair.ts));
+      }
+      const n = ids.length;
+      if (n === 0) return () => nowSeconds;
+      if (n === 1) {
+        return itemId => {
+          const est = times[0] + (Number(itemId) - ids[0]) * ITEM_CLOCK_FALLBACK_SEC_PER_ID;
+          return Math.min(nowSeconds, Math.max(0, est));
+        };
+      }
+      const clampSlope = (rawSlope, fallback) => (
+        Number.isFinite(rawSlope) && rawSlope > 0
+          ? Math.min(25, Math.max(1.5, rawSlope))
+          : fallback
+      );
+      const fullSpanSlope = clampSlope(
+        (times[n - 1] - times[0]) / Math.max(1, ids[n - 1] - ids[0]),
+        ITEM_CLOCK_FALLBACK_SEC_PER_ID
+      );
+      const lowIdx = Math.min(n - 1, 14);
+      const highIdx = Math.max(0, n - 15);
+      const lowSlope = clampSlope(
+        (times[lowIdx] - times[0]) / Math.max(1, ids[lowIdx] - ids[0]),
+        fullSpanSlope
+      );
+      const highSlope = clampSlope(
+        (times[n - 1] - times[highIdx]) / Math.max(1, ids[n - 1] - ids[highIdx]),
+        fullSpanSlope
+      );
+
+      return itemId => {
+        const target = Number(itemId);
+        if (!Number.isFinite(target)) return nowSeconds;
+        if (target <= ids[0]) {
+          return Math.min(nowSeconds, Math.max(0, times[0] - (ids[0] - target) * lowSlope));
+        }
+        if (target >= ids[n - 1]) {
+          return Math.min(nowSeconds, Math.max(0, times[n - 1] + (target - ids[n - 1]) * highSlope));
+        }
+        let lo = 0;
+        let hi = n - 1;
+        while (lo + 1 < hi) {
+          const mid = (lo + hi) >> 1;
+          if (ids[mid] <= target) lo = mid;
+          else hi = mid;
+        }
+        const spanIds = ids[hi] - ids[lo];
+        const frac = spanIds > 0 ? (target - ids[lo]) / spanIds : 0;
+        return Math.min(nowSeconds, Math.max(0, times[lo] + frac * (times[hi] - times[lo])));
+      };
+    }
+
+    function analyzeThread(story, clock, nowSeconds) {
+      const points = Math.max(0, Number(story.points) || 0);
+      const comments = Math.max(0, Number(story.num_comments) || 0);
+      const createdAt = Math.min(nowSeconds, Math.max(0, Number(story.created_at_i) || nowSeconds));
+      const childIds = (Array.isArray(story.children) ? story.children : [])
+        .map(Number)
+        .filter(id => Number.isFinite(id) && id > 0)
+        .sort((a, b) => a - b);
+
+      const rawRootCount = childIds.length;
+      const roots = comments > 0 ? Math.min(comments, rawRootCount) : 0;
+      const depth = roots > 0 ? comments / roots : 0;
+      const rootTimes = childIds.map(id => {
+        const inferred = typeof clock === 'function' ? clock(id) : createdAt;
+        return Math.min(nowSeconds, Math.max(createdAt, inferred));
+      });
+
+      let isSecondChance = false;
+      let frontPageAt = createdAt;
+      let lagHours = 0;
+
+      if (rawRootCount >= 6 && points >= 25) {
+        const anchorIdx = Math.min(3, Math.floor(rawRootCount * 0.25));
+        const anchorLag = (rootTimes[anchorIdx] - createdAt) / 3600;
+        if (anchorLag >= SECOND_CHANCE_MIN_LAG_HOURS) {
+          let startIdx = anchorIdx;
+          while (startIdx > 0 && (rootTimes[startIdx] - rootTimes[startIdx - 1]) < 7200) {
+            startIdx -= 1;
+          }
+          const refinedLag = (rootTimes[startIdx] - createdAt) / 3600;
+          if (refinedLag >= SECOND_CHANCE_MIN_LAG_HOURS * 0.85) {
+            isSecondChance = true;
+            frontPageAt = rootTimes[startIdx];
+            lagHours = refinedLag;
+          }
+        }
+      } else if (story._liveFrontPage
+        && (nowSeconds - createdAt) / 3600 >= SECOND_CHANCE_MIN_LAG_HOURS
+        && comments < 25) {
+        isSecondChance = true;
+        frontPageAt = rawRootCount >= 2
+          ? rootTimes[Math.max(0, rawRootCount - Math.min(rawRootCount, 4))]
+          : Math.max(createdAt, nowSeconds - 3600);
+        lagHours = Math.max(0, (frontPageAt - createdAt) / 3600);
+      }
+
+      const binCount = 12;
+      const rawBins = new Array(binCount).fill(0);
+      const activeStart = isSecondChance ? Math.max(createdAt, frontPageAt - 1800) : createdAt;
+      const span = Math.max(3600, nowSeconds - activeStart);
+      for (const ts of rootTimes) {
+        if (ts < activeStart) continue;
+        const pos = Math.min(binCount - 1, Math.max(0, Math.floor(((ts - activeStart) / span) * binCount)));
+        rawBins[pos] += 1;
+      }
+      const peakBin = Math.max(1, ...rawBins);
+      const bins = rawBins.map(count => count / peakBin);
+      const recentRoots2h = rootTimes.filter(ts => nowSeconds - ts <= 7200).length;
+      const isBuzzing = rawRootCount >= 4
+        && recentRoots2h >= 3
+        && (nowSeconds - activeStart >= 2700 || recentRoots2h >= 6);
+
+      const ratio = (comments + 1) / (points + 1);
+      let topology = 'sparse';
+      if (points >= 150 && comments <= 14 && roots <= 6 && ratio < 0.04) {
+        topology = 'merged';
+      } else if (comments >= 20 && roots >= 12 && depth <= 2.6) {
+        topology = 'agora';
+      } else if (comments >= 40 && roots > 0 && depth >= 9.0) {
+        topology = 'trench';
+      } else if (comments >= 15 && roots > 0) {
+        topology = 'balanced';
+      }
+
+      return {
+        roots,
+        rawRootCount,
+        depth,
+        topology,
+        isSecondChance,
+        frontPageAt,
+        frontPageAgeHours: Math.max(0, (nowSeconds - frontPageAt) / 3600),
+        lagHours,
+        activeStart,
+        spanHours: span / 3600,
+        bins,
+        rawBins,
+        recentRoots2h,
+        isBuzzing
+      };
+    }
+
     function emberScore(story, nowSeconds, config) {
       const points = Math.max(0, Number(story.points) || 0);
       const comments = Math.max(0, Number(story.num_comments) || 0);
@@ -1417,9 +2148,153 @@
       return magnitude - heat - staleness;
     }
 
+    function emberScoreV2(story, nowSeconds, config) {
+      const points = Math.max(0, Number(story.points) || 0);
+      const comments = Math.max(0, Number(story.num_comments) || 0);
+      const createdAt = Number(story.created_at_i) || nowSeconds;
+      const postedAgeHours = Math.max(0, (nowSeconds - createdAt) / 3600);
+      const effectiveAgeHours = story._xray && story._xray.isSecondChance
+        ? story._xray.frontPageAgeHours
+        : postedAgeHours;
+
+      const hasChildren = Array.isArray(story.children);
+      const rawRoots = hasChildren ? story.children.length : Math.round(comments / 4.5);
+      const roots = comments > 0 ? Math.max(1, Math.min(comments, rawRoots || 1)) : 0;
+      const depth = roots > 0 ? comments / roots : 1;
+
+      const pointScale = config.maturity * (5.5 / 6);
+      const commentScale = config.maturity * (8.5 / 6);
+      const matP = Math.max(1 - Math.exp(-effectiveAgeHours / pointScale), EMBER_MATURITY_FLOOR);
+      const matC = Math.max(1 - Math.exp(-effectiveAgeHours / commentScale), EMBER_MATURITY_FLOOR);
+
+      const dampedComments = hasChildren && roots > 0 && comments > 6 * roots
+        ? Math.sqrt(comments * 6 * roots)
+        : comments;
+      const consensusGate = (comments ** 3) / ((comments ** 3) + (22 ** 3));
+      const effectiveComments = dampedComments + 0.35 * points * consensusGate;
+
+      // Saturating early-projection boost keeps partial derivatives strictly positive
+      // while avoiding runaway extrapolation once a young breakout already cleared ~250 pts.
+      const projectedPoints = points * (1 + ((1 - matP) / matP) * (250 / (250 + points)));
+      const projectedComments = effectiveComments
+        * (1 + ((1 - matC) / matC) * (120 / (120 + effectiveComments)));
+
+      const magnitude = Math.log(projectedPoints + 1)
+        + EMBER_COMMENT_WEIGHT * Math.log(projectedComments + 1)
+        - EMBER_V2_SCALE_OFFSET;
+
+      const isAskHn = /^Ask HN:/i.test(String(story.title || '').trim());
+      const breadthFactor = hasChildren && comments >= 15
+        ? Math.min(EMBER_ASK_HN_HEAT_MULTIPLIER, Math.max(1, Math.sqrt(3.5 / Math.max(depth, 1.15))))
+        : (isAskHn ? EMBER_ASK_HN_HEAT_MULTIPLIER : 1);
+      const typeFactor = isAskHn ? Math.max(EMBER_ASK_HN_HEAT_MULTIPLIER, breadthFactor) : breadthFactor;
+      const heatThreshold = Math.max(0.02, (config.heat / 1.2) * typeFactor);
+
+      const ratio = (comments + 1) / (points + 1);
+      const halfSat = config.endorsement * (250 / 150);
+      const endorsement = EMBER_V2_ENDORSEMENT_FLOOR
+        + (1 - EMBER_V2_ENDORSEMENT_FLOOR) * (halfSat / (halfSat + points));
+      const logExcess = Math.log(ratio / heatThreshold);
+      const softExcess = logExcess > 5
+        ? logExcess
+        : (logExcess < -5 ? 0 : Math.log1p(Math.exp(4 * logExcess)) / 4);
+      const heat = config.weight * endorsement * softExcess;
+
+      return magnitude - heat;
+    }
+
+    function craftScore(story, nowSeconds, config) {
+      const points = Math.max(0, Number(story.points) || 0);
+      const comments = Math.max(0, Number(story.num_comments) || 0);
+      const title = String(story.title || '').trim();
+      if (/^(Ask|Tell) HN:/i.test(title)) return 0;
+
+      const createdAt = Number(story.created_at_i) || nowSeconds;
+      const postedAgeHours = Math.max(0, (nowSeconds - createdAt) / 3600);
+      const effectiveAgeHours = story._xray && story._xray.isSecondChance
+        ? story._xray.frontPageAgeHours
+        : postedAgeHours;
+
+      const hasChildren = Array.isArray(story.children);
+      const rawRoots = hasChildren ? story.children.length : Math.round(comments / 3);
+      const roots = comments > 0 ? Math.max(1, Math.min(comments, rawRoots || 1)) : 0;
+      const depth = roots > 0 ? comments / roots : 1;
+      const ratio = (comments + 1) / (points + 1);
+
+      // Smoothly suppress moderator-merged duplicate stubs while keeping young Show HNs live.
+      const minLiveComments = Math.min(11, Math.max(3.5, points * 0.028));
+      const stubGate = (comments ** 3) / ((comments ** 3) + (minLiveComments ** 3));
+
+      const timeScale = (config && config.maturity ? config.maturity : 6) * (5.5 / 6);
+      const mat = Math.max(EMBER_MATURITY_FLOOR, 1 - Math.exp(-effectiveAgeHours / timeScale));
+      const projP = points * (1 + ((1 - mat) / mat) * (200 / (200 + points)));
+      const projR = roots * (1 + ((1 - mat) / mat) * (60 / (60 + roots)));
+
+      // Temper general-audience viral spikes past ~900 pts so 200–400 pt technical gems compete.
+      const temperedP = (projP * 900) / (projP + 900) + 0.25 * projP;
+
+      const logRatio = Math.log(ratio / 0.24);
+      const softRatio = logRatio > 5
+        ? logRatio
+        : (logRatio < -5 ? 0 : Math.log1p(Math.exp(3.5 * logRatio)) / 3.5);
+      const chatterPenalty = 2.5 * softRatio;
+
+      const logDepth = Math.log(Math.max(depth, 1) / 2.1);
+      const softDepth = logDepth > 5
+        ? logDepth
+        : (logDepth < -5 ? 0 : Math.log1p(Math.exp(4 * logDepth)) / 4);
+      const depthPenalty = 2.0 * softDepth;
+
+      let domain = '';
+      const urlStr = String(story.url || '');
+      if (urlStr) {
+        try {
+          domain = new URL(urlStr).hostname.replace(/^www\./, '').toLowerCase();
+        } catch {
+          domain = '';
+        }
+      }
+
+      const isWireOrSocial = Boolean(domain) && (
+        CRAFT_WIRE_DOMAINS.has(domain)
+        || CRAFT_WIRE_SUFFIXES.some(suffix => domain.endsWith(suffix))
+        || /\.gov(\.[a-z]{2})?$/.test(domain)
+      );
+      const isArtifact = (/^(github\.com|gitlab\.com|codeberg\.org|sr\.ht|tangled\.sh)$/.test(domain)
+          && !/\/(issues|pull|discussions)\//i.test(urlStr))
+        || /^(arxiv\.org|dl\.acm\.org|shadertoy\.com|observablehq\.com|huggingface\.co)$/.test(domain)
+        || /\.github\.io$|\.edu$/.test(domain)
+        || /\[(pdf|demo|interactive)\]/i.test(title)
+        || /^Show HN:/i.test(title);
+      const isQuestionHeadline = /\?\s*$/.test(title) && !/^Show HN:/i.test(title);
+
+      let score = 0.92 * Math.log(temperedP + 1) + 0.56 * Math.log(projR + 1) + CRAFT_SCALE_OFFSET
+        - chatterPenalty - depthPenalty;
+      if (isArtifact) score += 0.55;
+      if (isWireOrSocial) score -= 1.45;
+      if (isQuestionHeadline) score -= 0.55;
+
+      return Math.max(0, score * stubGate);
+    }
+
+    function scoreStoryWithEngine(story, nowSeconds, config, engine) {
+      return engine === 'v2'
+        ? emberScoreV2(story, nowSeconds, config)
+        : emberScore(story, nowSeconds, config);
+    }
+
     function scoreStories(stories) {
       const nowSeconds = Date.now() / 1000;
-      return stories.map(story => ({ ...story, ember: emberScore(story, nowSeconds, state.ember) }));
+      const clock = buildItemClock(state.clockHits.length ? state.clockHits : stories, nowSeconds);
+      return stories.map(story => {
+        const xray = analyzeThread(story, clock, nowSeconds);
+        const enriched = { ...story, _xray: xray };
+        return {
+          ...enriched,
+          ember: scoreStoryWithEngine(enriched, nowSeconds, state.ember, state.engine),
+          craft: craftScore(enriched, nowSeconds, state.ember)
+        };
+      });
     }
 
     function getReadSet() {
@@ -1516,12 +2391,155 @@
       return link;
     }
 
+    const TITLE_STOPWORDS = new Set([
+      'show', 'tell', 'with', 'from', 'that', 'this', 'your', 'have', 'into', 'over',
+      'after', 'about', 'what', 'when', 'where', 'open', 'source', 'year', 'years', 'news'
+    ]);
+
+    function titleTokens(title) {
+      return String(title || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ')
+        .split(/\s+/)
+        .filter(word => word.length >= 4 && !TITLE_STOPWORDS.has(word));
+    }
+
+    function findCanonicalSibling(stub, hits) {
+      const stubId = String(stub.objectID);
+      const stubUrl = safeArticleUrl(stub.url);
+      const stubTokens = new Set(titleTokens(stub.title));
+      let best = null;
+      let bestWeight = 0;
+
+      for (const candidate of hits || []) {
+        if (!candidate || String(candidate.objectID) === stubId) continue;
+        const cmts = Number(candidate.num_comments || 0);
+        if (cmts < 35) continue;
+        const candUrl = safeArticleUrl(candidate.url);
+        const sameUrl = Boolean(stubUrl && candUrl && stubUrl === candUrl);
+        let shared = 0;
+        if (!sameUrl && stubTokens.size) {
+          for (const token of titleTokens(candidate.title)) {
+            if (stubTokens.has(token)) shared += 1;
+          }
+        }
+        if (!sameUrl && shared < 2) continue;
+        const weight = cmts + Number(candidate.points || 0);
+        if (weight > bestWeight) {
+          best = candidate;
+          bestWeight = weight;
+        }
+      }
+      return best;
+    }
+
+    function createPulseChip(xray) {
+      if (!xray || xray.rawRootCount < 3) return null;
+      const chip = document.createElement('span');
+      chip.className = `pulse-chip${xray.isBuzzing ? ' buzzing' : ''}`;
+
+      const svg = document.createElementNS(SVG_NS, 'svg');
+      svg.setAttribute('class', 'pulse-svg');
+      svg.setAttribute('viewBox', '0 0 48 12');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+
+      const width = 44;
+      const height = 10;
+      const padX = 2;
+      const padY = 1;
+      const coords = xray.bins.map((val, idx) => {
+        const x = padX + (idx / Math.max(1, xray.bins.length - 1)) * width;
+        const y = padY + height - val * height;
+        return [Number(x.toFixed(1)), Number(y.toFixed(1))];
+      });
+
+      const lineD = coords.map(([x, y], idx) => `${idx === 0 ? 'M' : 'L'}${x},${y}`).join(' ');
+      const areaD = `${lineD} L${coords[coords.length - 1][0]},${padY + height} L${coords[0][0]},${padY + height} Z`;
+
+      const area = document.createElementNS(SVG_NS, 'path');
+      area.setAttribute('d', areaD);
+      area.setAttribute('fill', 'currentColor');
+      area.setAttribute('opacity', xray.isBuzzing ? '0.24' : '0.14');
+      svg.append(area);
+
+      const stroke = document.createElementNS(SVG_NS, 'path');
+      stroke.setAttribute('d', lineD);
+      stroke.setAttribute('fill', 'none');
+      stroke.setAttribute('stroke', 'currentColor');
+      stroke.setAttribute('stroke-width', '1.35');
+      stroke.setAttribute('stroke-linecap', 'round');
+      stroke.setAttribute('stroke-linejoin', 'round');
+      svg.append(stroke);
+
+      if (xray.isBuzzing) {
+        const [tipX, tipY] = coords[coords.length - 1];
+        const dot = document.createElementNS(SVG_NS, 'circle');
+        dot.setAttribute('cx', String(tipX));
+        dot.setAttribute('cy', String(tipY));
+        dot.setAttribute('r', '1.8');
+        dot.setAttribute('fill', 'currentColor');
+        svg.append(dot);
+      }
+
+      chip.append(svg);
+      const windowSpan = xray.spanHours < 2
+        ? `${Math.max(1, Math.round(xray.spanHours * 60))}m`
+        : `${Math.round(xray.spanHours)}h`;
+      const recentText = xray.recentRoots2h > 0
+        ? ` · +${xray.recentRoots2h} new root ${xray.recentRoots2h === 1 ? 'thread' : 'threads'} in last 2h`
+        : ' · quiet in last 2h';
+      chip.title = `Conversation pulse over ${windowSpan} (${xray.rawRootCount} top-level threads inferred from HN item IDs)${recentText}.`;
+      chip.setAttribute('aria-label', chip.title);
+      return chip;
+    }
+
+    function createTopologyPill(story, xray) {
+      if (!xray || xray.topology === 'sparse') return null;
+      if (xray.topology === 'merged') {
+        const canonical = findCanonicalSibling(story, state.clockHits.length ? state.clockHits : state.hits);
+        if (canonical) {
+          const href = `https://news.ycombinator.com/item?id=${encodeURIComponent(canonical.objectID)}`;
+          const link = makeLink(
+            'xray-pill merged',
+            `merged → ${Number(canonical.num_comments || 0)} cmts`,
+            href
+          );
+          link.title = `Likely moderator-merged duplicate (${story.points} pts, ${story.num_comments} cmts).`
+            + `\nClick to open canonical discussion: "${canonical.title}" (${canonical.num_comments} comments).`;
+          return link;
+        }
+        const pill = document.createElement('span');
+        pill.className = 'xray-pill merged';
+        pill.textContent = `${xray.roots} ${xray.roots === 1 ? 'root' : 'roots'} · likely merged`;
+        pill.title = `High upvotes (${story.points}) with almost no comments (${story.num_comments}) — `
+          + 'usually a duplicate story whose comments were merged into another HN thread.';
+        return pill;
+      }
+
+      const pill = document.createElement('span');
+      pill.className = `xray-pill ${xray.topology}`;
+      const depthStr = `${xray.depth.toFixed(1)}×`;
+      if (xray.topology === 'agora') {
+        pill.textContent = `${xray.roots} roots · ${depthStr} wide`;
+        pill.title = `Wide participation: ${xray.roots} independent top-level voices averaging ${depthStr} replies each.`;
+      } else if (xray.topology === 'trench') {
+        pill.textContent = `${xray.roots} roots · ${depthStr} deep`;
+        pill.title = `Deep back-and-forth: ${story.num_comments} comments concentrated inside ${xray.roots} top-level threads (${depthStr} replies/root).`;
+      } else {
+        pill.textContent = `${xray.roots} roots · ${depthStr}`;
+        pill.title = `Thread shape: ${xray.roots} top-level comments averaging ${depthStr} total comments per root.`;
+      }
+      return pill;
+    }
+
     function createStoryCard(story, markedMiss) {
       const hnUrl = `https://news.ycombinator.com/item?id=${encodeURIComponent(story.objectID)}`;
       const articleUrl = safeArticleUrl(story.url);
       const titleUrl = articleUrl || hnUrl;
       const domain = extractDomain(articleUrl);
       const isRead = getReadSet().has(String(story.objectID));
+      const xray = story._xray;
 
       const article = document.createElement('article');
       article.className = `story-card${isRead ? ' read' : ''}`;
@@ -1537,6 +2555,14 @@
         appendText(context, ' · ');
       }
       appendText(context, `${relativeTime(story.created_at_i)} · by ${story.author || 'unknown'} · #${story.rank}`);
+      if (xray && xray.isSecondChance) {
+        appendText(context, ' ');
+        const scp = document.createElement('span');
+        scp.className = 'scp-pill';
+        scp.textContent = `⚡ front page ${relativeTime(xray.frontPageAt)}`;
+        scp.title = `Second-Chance Pool rescue: submitted ${Math.round(xray.lagHours)}h before reaching the HN front page.`;
+        context.append(scp);
+      }
       const readLabel = document.createElement('span');
       readLabel.className = 'read-label';
       readLabel.textContent = 'Read';
@@ -1557,16 +2583,40 @@
         `${Number(story.points || 0).toLocaleString()} points · ${commentCount.toLocaleString()} ${commentCount === 1 ? 'comment' : 'comments'}`
       );
 
-      const isFlagged = Number(story.ember) >= state.ember.bar;
-      const score = Number(story.ember).toFixed(1);
+      const isCraftMode = story.activeMode === 'craft';
+      const primaryVal = isCraftMode ? Number(story.craft || 0) : Number(story.ember || 0);
+      const isFlagged = primaryVal >= state.ember.bar;
+      const score = primaryVal.toFixed(1);
       const ember = document.createElement('span');
-      ember.className = `ember-pill${isFlagged ? ' flagged' : ''}`;
-      ember.append(emberMark(), document.createTextNode(isFlagged ? `${score} · don't miss` : score));
-      ember.setAttribute('aria-label', isFlagged ? `Ember ${score}, not to miss` : `Ember ${score}`);
-      ember.title = `Ember ${score} on an absolute log scale — before penalties, +1 is an e-fold`
-        + ` in the weighted reception index, or roughly 1.95x when points and comments grow together.`
-        + `\nStories at or above ${state.ember.bar} are flagged as not to miss.`;
+      ember.className = `ember-pill${isCraftMode ? ' craft-pill' : ''}${isFlagged ? ' flagged' : ''}`;
+      if (isCraftMode) {
+        ember.append(craftMark(), document.createTextNode(isFlagged ? `${score} · pure craft` : score));
+        ember.setAttribute('aria-label', isFlagged ? `Craft ${score}, pure craft` : `Craft ${score}`);
+        ember.title = `Craft ${score} (Ember ${Number(story.ember || 0).toFixed(1)}) — `
+          + 'rewards high read-through appreciation, flat builder threads (<=2.1x replies/root), '
+          + 'and primary technical artifacts while discounting debate trenches and breaking-news wire domains.';
+      } else {
+        ember.append(emberMark(), document.createTextNode(isFlagged ? `${score} · don't miss` : score));
+        ember.setAttribute('aria-label', isFlagged ? `Ember ${score}, not to miss` : `Ember ${score}`);
+        ember.title = `Ember ${score} (${state.engine.toUpperCase()}) on an absolute log scale — before penalties, +1 is an e-fold`
+          + ` in the weighted reception index, or roughly 1.95x when points and comments grow together.`
+          + `\nStories at or above ${state.ember.bar} are flagged as not to miss.`;
+      }
       meta.append(ember);
+
+      const topologyPill = createTopologyPill(story, xray);
+      if (topologyPill) meta.append(topologyPill);
+
+      const pulseChip = createPulseChip(xray);
+      if (pulseChip) meta.append(pulseChip);
+
+      if (story.rescuedByCraft) {
+        const rescued = document.createElement('span');
+        rescued.className = 'rescued-pill';
+        rescued.textContent = `rescued · Ember ${Number(story.ember || 0).toFixed(1)}`;
+        rescued.title = `Quiet gem below your Ember floor (${Number(story.ember || 0).toFixed(1)}), surfaced by the Craft lens.`;
+        meta.append(rescued);
+      }
 
       if (story.hiddenByEmber) {
         const missed = document.createElement('span');
@@ -1622,12 +2672,17 @@
       const markedMisses = readMissStore().misses;
 
       if (!visibleStories.length) {
+        const mode = getFilters().mode;
         const empty = document.createElement('section');
         empty.className = 'empty-state';
         const heading = document.createElement('h2');
         heading.textContent = 'No conversations found';
         const detail = document.createElement('p');
-        detail.textContent = 'Try a longer timeframe or a lower Ember minimum.';
+        detail.textContent = mode === 'comments'
+          ? 'Try a longer timeframe or a lower comment minimum.'
+          : (mode === 'craft'
+            ? 'Try a longer timeframe or a lower Craft minimum.'
+            : 'Try a longer timeframe or a lower Ember minimum.');
         empty.append(heading, detail);
         elements.list.append(empty);
         return;
@@ -1664,10 +2719,22 @@
       };
     }
 
+    function setExplainerLens(lens) {
+      const showCraft = lens === 'craft';
+      if (elements.explainerEmber) elements.explainerEmber.checked = !showCraft;
+      if (elements.explainerCraft) elements.explainerCraft.checked = showCraft;
+      if (elements.explainerPaneEmber) elements.explainerPaneEmber.hidden = showCraft;
+      if (elements.explainerPaneCraft) elements.explainerPaneCraft.hidden = !showCraft;
+    }
+
     function syncModeControls() {
       const mode = elements.form.querySelector('input[name="mode"]:checked')?.value || 'ember';
-      elements.groupEmber.hidden = mode !== 'ember';
+      elements.groupEmber.hidden = mode === 'comments';
       elements.groupComments.hidden = mode !== 'comments';
+      if (elements.legendScore) {
+        elements.legendScore.textContent = mode === 'craft' ? 'Minimum Craft' : 'Minimum Ember';
+      }
+      setExplainerLens(mode === 'craft' ? 'craft' : 'ember');
     }
 
     function selectFilter(name, value, fallback) {
@@ -1684,13 +2751,15 @@
 
     function updateFilterSummary() {
       const mode = elements.form.querySelector('input[name="mode"]:checked')?.value || 'ember';
+      const scorePrefix = mode === 'craft' ? 'Craft' : 'Ember';
       const threshold = mode === 'comments'
         ? `${selectedFilterLabel('minComments')} comments`
-        : `Ember ${selectedFilterLabel('minEmber')}`;
+        : `${scorePrefix} ${selectedFilterLabel('minEmber')}`;
+      const modeLabel = mode === 'comments' ? 'Comments' : scorePrefix;
       elements.filterSummary.textContent = [
         selectedFilterLabel('timeframe'),
         threshold,
-        mode === 'comments' ? 'Comments' : 'Ember'
+        modeLabel
       ].join(' · ');
     }
 
@@ -1711,6 +2780,7 @@
       selectFilter('minComments', values.minComments, '100');
       selectFilter('mode', values.mode, 'ember');
       state.ember = readEmberConfig();
+      state.engine = readEmberEngine();
       syncModeControls();
       syncFormulaConstants();
       updateFilterSummary();
@@ -1718,12 +2788,15 @@
 
     function saveFilters(filters) {
       localStorage.setItem(FILTER_KEY, JSON.stringify(filters));
-      localStorage.setItem(EMBER_KEY, JSON.stringify(state.ember));
+      const storedEmber = { ...state.ember };
+      if (state.engine === 'v1') storedEmber.engineExplicit = 'v1';
+      localStorage.setItem(EMBER_KEY, JSON.stringify(storedEmber));
       const params = new URLSearchParams();
       params.set('timeframe', filters.timeframe);
       params.set('minEmber', filters.minEmber);
       params.set('minComments', filters.minComments);
       params.set('mode', filters.mode);
+      if (state.engine === 'v1') params.set('emberEngine', 'v1');
       Object.keys(EMBER_DEFAULTS).forEach(key => {
         if (state.ember[key] !== EMBER_DEFAULTS[key]) params.set(emberParamName(key), state.ember[key]);
       });
@@ -1733,6 +2806,7 @@
     function sortStories(stories, mode) {
       const comparisons = {
         ember: (a, b) => Number(b.ember || 0) - Number(a.ember || 0),
+        craft: (a, b) => Number(b.craft || 0) - Number(a.craft || 0),
         comments: (a, b) => Number(b.num_comments || 0) - Number(a.num_comments || 0)
       };
       return stories.sort(comparisons[mode] || comparisons.ember);
@@ -1757,12 +2831,13 @@
       if (timeframe > RECENT_BAND_SECONDS && minPoints > bandMinPoints) {
         queries.push({ since: now - RECENT_BAND_SECONDS, minPoints: bandMinPoints });
       }
-      // At the selectable 7.5 floor, a 2-10 day-old story can still qualify
+      // At the selectable 7.5 floor (or in Craft mode, where a 120-point Show HN
+      // gem can outscore a 1,000-point debate), a 2-10 day-old story can qualify
       // below the 30-day window's 200-point cap. A bounded 100-point rescue
       // band closes that gap without overflowing the API's 1,000-hit limit.
-      if (filters.mode === 'ember'
-        && timeframe === LOW_FLOOR_RESCUE_TIMEFRAME_SECONDS
-        && filters.minEmber <= LOW_FLOOR_RESCUE_MAX_EMBER) {
+      if (timeframe === LOW_FLOOR_RESCUE_TIMEFRAME_SECONDS
+        && (filters.mode === 'craft'
+          || (filters.mode === 'ember' && filters.minEmber <= LOW_FLOOR_RESCUE_MAX_EMBER))) {
         queries.push({
           since: now - LOW_FLOOR_RESCUE_SECONDS,
           minPoints: LOW_FLOOR_RESCUE_MIN_POINTS
@@ -1796,38 +2871,292 @@
       };
     }
 
+    async function fetchFrontPageHits(signal) {
+      try {
+        const response = await fetch(
+          'https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=40',
+          { signal }
+        );
+        if (!response.ok) return [];
+        const payload = await response.json();
+        return (Array.isArray(payload.hits) ? payload.hits : []).map(hit => ({
+          ...hit,
+          _liveFrontPage: true
+        }));
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') throw error;
+        return [];
+      }
+    }
+
+    function computeCounterfactualDiff(baseConfig, baseEngine, candidateConfig, candidateEngine) {
+      const nowSeconds = Date.now() / 1000;
+      const filters = getFilters();
+      const floor = filters.minEmber > 0 ? filters.minEmber : 8.5;
+      const clock = buildItemClock(state.clockHits.length ? state.clockHits : state.hits, nowSeconds);
+      const promoted = [];
+      const demoted = [];
+      let badgeDelta = 0;
+
+      for (const raw of state.hits) {
+        const xray = raw._xray || analyzeThread(raw, clock, nowSeconds);
+        const story = raw._xray ? raw : { ...raw, _xray: xray };
+        const baseScore = scoreStoryWithEngine(story, nowSeconds, baseConfig, baseEngine);
+        const candScore = scoreStoryWithEngine(story, nowSeconds, candidateConfig, candidateEngine);
+        const wasIn = baseScore >= floor;
+        const nowIn = candScore >= floor;
+        if (!wasIn && nowIn) promoted.push({ story, baseScore, candScore });
+        else if (wasIn && !nowIn) demoted.push({ story, baseScore, candScore });
+
+        const wasBadge = baseScore >= baseConfig.bar;
+        const nowBadge = candScore >= candidateConfig.bar;
+        if (wasBadge !== nowBadge) badgeDelta += nowBadge ? 1 : -1;
+      }
+
+      promoted.sort((a, b) => b.candScore - a.candScore);
+      demoted.sort((a, b) => b.baseScore - a.baseScore);
+      return { floor, promoted, demoted, badgeDelta };
+    }
+
+    function renderDiffColumn(headingText, entries, kind, baseLabel) {
+      const col = document.createElement('div');
+      const title = document.createElement('p');
+      title.className = 'diff-col-title';
+      title.textContent = headingText;
+      col.append(title);
+
+      const list = document.createElement('ul');
+      list.className = 'diff-list';
+      entries.slice(0, 6).forEach(({ story, baseScore, candScore }) => {
+        const item = document.createElement('li');
+        item.className = 'diff-item';
+        const href = safeArticleUrl(story.url)
+          || `https://news.ycombinator.com/item?id=${encodeURIComponent(story.objectID)}`;
+        const link = makeLink('', story.title || '(untitled)', href);
+        const meta = document.createElement('span');
+        meta.className = 'diff-item-meta';
+        const xray = story._xray;
+        const shape = xray && xray.roots > 0
+          ? ` · ${xray.roots}r (${xray.depth.toFixed(1)}×)`
+          : '';
+        const prefix = kind === 'gain' ? '+' : '−';
+        meta.textContent = `${prefix} ${Number(story.points || 0)}p · ${Number(story.num_comments || 0)}c${shape}`
+          + ` · ${baseLabel} ${baseScore.toFixed(2)} → ${candScore.toFixed(2)}`;
+        item.append(link, meta);
+        list.append(item);
+      });
+      col.append(list);
+      return col;
+    }
+
+    function renderTasteArena(v2Diff) {
+      elements.tasteArena.replaceChildren();
+      if (!state.tasteOpen) {
+        elements.tasteArena.hidden = true;
+        return;
+      }
+      elements.tasteArena.hidden = false;
+
+      const pairCount = Math.min(v2Diff.promoted.length, v2Diff.demoted.length);
+      if (pairCount === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'taste-prompt';
+        empty.textContent = 'Not enough v1/v2 boundary disagreements in this window — switch timeframe to 7d or 30d to blind-test dozens of pairs.';
+        elements.tasteArena.append(empty);
+        return;
+      }
+
+      const idx = state.tasteIndex % pairCount;
+      const v2Entry = v2Diff.promoted[idx];
+      const v1Entry = v2Diff.demoted[idx];
+      // Deterministic flip per story ID so re-renders don't reshuffle under the pointer.
+      const v2OnLeft = ((Number(v2Entry.story.objectID) + Number(v1Entry.story.objectID) + idx) % 2) === 0;
+      const left = v2OnLeft ? { ...v2Entry, engine: 'v2' } : { ...v1Entry, engine: 'v1' };
+      const right = v2OnLeft ? { ...v1Entry, engine: 'v1' } : { ...v2Entry, engine: 'v2' };
+
+      const prompt = document.createElement('p');
+      prompt.className = 'taste-prompt';
+      prompt.textContent = `Blind disagreement pair ${idx + 1} of ${pairCount} at ${v2Diff.floor}+ `
+        + '(one story is kept only by Ember v1, the other only by Ember v2 — scores hidden): which would you rather see in your feed?';
+
+      const grid = document.createElement('div');
+      grid.className = 'taste-grid';
+
+      [left, right].forEach((side, sideIdx) => {
+        const card = document.createElement('div');
+        card.className = 'taste-card';
+        const hnUrl = `https://news.ycombinator.com/item?id=${encodeURIComponent(side.story.objectID)}`;
+        const href = safeArticleUrl(side.story.url) || hnUrl;
+        const domain = extractDomain(safeArticleUrl(side.story.url));
+
+        const top = document.createElement('div');
+        const label = document.createElement('div');
+        label.className = 'diff-col-title';
+        label.textContent = sideIdx === 0 ? 'Story A' : 'Story B';
+        const link = makeLink('taste-card-title', side.story.title || '(untitled)', href);
+        top.append(label, link);
+
+        const meta = document.createElement('div');
+        meta.className = 'taste-card-meta';
+        appendText(
+          meta,
+          `${domain ? `${domain} · ` : ''}${Number(side.story.points || 0).toLocaleString()} pts · `
+            + `${Number(side.story.num_comments || 0).toLocaleString()} cmts`
+        );
+        const pill = createTopologyPill(side.story, side.story._xray);
+        if (pill) meta.append(pill);
+        const pulse = createPulseChip(side.story._xray);
+        if (pulse) meta.append(pulse);
+        const discuss = makeLink('xray-pill', 'HN thread', hnUrl);
+        meta.append(discuss);
+
+        card.append(top, meta);
+        grid.append(card);
+      });
+
+      const actions = document.createElement('div');
+      actions.className = 'taste-actions';
+      const vote = winner => {
+        state.tasteTally[winner] += 1;
+        state.tasteIndex = (idx + 1) % pairCount;
+        renderTasteArena(v2Diff);
+      };
+
+      const btnA = document.createElement('button');
+      btnA.className = 'param-reset';
+      btnA.type = 'button';
+      btnA.textContent = 'Prefer Story A';
+      btnA.addEventListener('click', () => vote(left.engine));
+
+      const btnTie = document.createElement('button');
+      btnTie.className = 'param-reset';
+      btnTie.type = 'button';
+      btnTie.textContent = 'Tie / Skip';
+      btnTie.addEventListener('click', () => vote('tie'));
+
+      const btnB = document.createElement('button');
+      btnB.className = 'param-reset';
+      btnB.type = 'button';
+      btnB.textContent = 'Prefer Story B';
+      btnB.addEventListener('click', () => vote(right.engine));
+
+      const tally = document.createElement('span');
+      tally.className = 'taste-tally';
+      tally.textContent = `Your blind tally: v2 preferred ${state.tasteTally.v2} · v1 preferred ${state.tasteTally.v1} · ${state.tasteTally.tie} ties`;
+
+      actions.append(btnA, btnTie, btnB, tally);
+      elements.tasteArena.append(prompt, grid, actions);
+    }
+
+    function updateCounterfactualPanel() {
+      if (!elements.counterfactualSummary) return;
+      elements.counterfactualSummary.replaceChildren();
+      elements.diffColumns.replaceChildren();
+
+      if (!state.hits.length) {
+        appendText(elements.counterfactualSummary, 'Loading stories for live counterfactual comparison…');
+        elements.diffColumns.hidden = true;
+        elements.tasteArena.hidden = true;
+        return;
+      }
+
+      const candidateConfig = state.previewEmber || state.ember;
+      const isBaseline = state.engine === 'v2'
+        && Object.keys(EMBER_DEFAULTS).every(key => candidateConfig[key] === EMBER_DEFAULTS[key]);
+      const v2VsV1Diff = computeCounterfactualDiff(candidateConfig, 'v1', candidateConfig, 'v2');
+
+      if (isBaseline) {
+        appendText(
+          elements.counterfactualSummary,
+          `Ember v2 defaults active — vs legacy v1 at ${v2VsV1Diff.floor}+, v2 promotes `
+            + `+${v2VsV1Diff.promoted.length} and drops −${v2VsV1Diff.demoted.length}. `
+            + 'Switch to Ember v1, drag any slider, or run a Blind A/B taste check.'
+        );
+        elements.diffColumns.hidden = true;
+      } else {
+        const diff = computeCounterfactualDiff(EMBER_DEFAULTS, 'v2', candidateConfig, state.engine);
+        const gainChip = document.createElement('span');
+        gainChip.className = 'diff-stat gain';
+        gainChip.textContent = `+${diff.promoted.length} promoted`;
+
+        const dropChip = document.createElement('span');
+        dropChip.className = 'diff-stat drop';
+        dropChip.textContent = `−${diff.demoted.length} demoted`;
+
+        appendText(elements.counterfactualSummary, `Live diff vs v2 defaults at ${diff.floor}+: `);
+        elements.counterfactualSummary.append(gainChip, dropChip);
+        if (diff.badgeDelta !== 0) {
+          appendText(
+            elements.counterfactualSummary,
+            ` (${diff.badgeDelta > 0 ? '+' : ''}${diff.badgeDelta} don't-miss badges)`
+          );
+        }
+
+        if (!state.tasteOpen && (diff.promoted.length || diff.demoted.length)) {
+          if (diff.promoted.length) {
+            elements.diffColumns.append(
+              renderDiffColumn(`Promoted into ${diff.floor}+ (${diff.promoted.length})`, diff.promoted, 'gain', 'v2')
+            );
+          }
+          if (diff.demoted.length) {
+            elements.diffColumns.append(
+              renderDiffColumn(`Dropped below ${diff.floor}+ (${diff.demoted.length})`, diff.demoted, 'drop', 'v2')
+            );
+          }
+          elements.diffColumns.hidden = false;
+        } else {
+          elements.diffColumns.hidden = true;
+        }
+      }
+
+      renderTasteArena(v2VsV1Diff);
+    }
+
     // Scoring is separated from fetching so that tuning a parameter rescores
     // the hits already in hand instead of re-querying the API.
     function applyResults(filters) {
       const isComments = filters.mode === 'comments';
+      const isCraft = filters.mode === 'craft';
       state.visibleCount = PAGE_SIZE;
-      const scored = scoreStories(state.hits).filter(story => isComments
-        ? Number(story.num_comments || 0) >= filters.minComments
-        : story.ember >= filters.minEmber);
+      const scored = scoreStories(state.hits).filter(story => {
+        if (isComments) return Number(story.num_comments || 0) >= filters.minComments;
+        if (isCraft) return story.craft >= filters.minEmber;
+        return story.ember >= filters.minEmber;
+      });
       // In comments mode, mark what the Ember floor would have kept out.
-      // That set is the audit list: either Ember missed something, or it
-      // was right to leave it off.
+      // In craft mode, mark quiet builder gems that Ember's floor would have hidden.
       state.stories = sortStories(scored, filters.mode).map((story, index) => ({
         ...story,
+        activeMode: filters.mode,
         rank: index + 1,
-        hiddenByEmber: isComments && filters.minEmber > 0 && story.ember < filters.minEmber
+        hiddenByEmber: isComments && filters.minEmber > 0 && story.ember < filters.minEmber,
+        rescuedByCraft: isCraft && filters.minEmber > 0 && story.ember < filters.minEmber
       }));
 
       const timeframeLabel = selectedFilterLabel('timeframe');
       const truncation = state.isTruncated ? ' · first 1,000 matches' : '';
       const count = `${state.stories.length.toLocaleString()} ${state.stories.length === 1 ? 'story' : 'stories'}`;
+      const engineBadge = state.engine === 'v1' ? 'v1' : '';
       let detail;
       if (isComments) {
         const missed = state.stories.filter(story => story.hiddenByEmber).length;
         const commentLabel = filters.minComments > 0 ? `${filters.minComments}+ comments` : 'any comment count';
-        detail = `${commentLabel}${missed ? ` · ${missed.toLocaleString()} Ember ${filters.minEmber}+ would hide` : ''}`;
+        detail = `${commentLabel}${missed ? ` · ${missed.toLocaleString()} Ember${engineBadge ? ` ${engineBadge}` : ''} ${filters.minEmber}+ would hide` : ''}`;
+      } else if (isCraft) {
+        const flagged = state.stories.filter(story => Number(story.craft) >= state.ember.bar).length;
+        const rescued = state.stories.filter(story => story.rescuedByCraft).length;
+        const craftLabel = filters.minEmber > 0 ? `Craft ${filters.minEmber}+` : 'any Craft';
+        detail = `${craftLabel}${flagged ? ` · ${flagged.toLocaleString()} pure craft` : ''}`
+          + `${rescued ? ` · ${rescued.toLocaleString()} hidden in Ember` : ''}`;
       } else {
         const flagged = state.stories.filter(story => Number(story.ember) >= state.ember.bar).length;
-        const emberLabel = filters.minEmber > 0 ? `Ember ${filters.minEmber}+` : 'any Ember';
+        const emberName = engineBadge ? `Ember ${engineBadge}` : 'Ember';
+        const emberLabel = filters.minEmber > 0 ? `${emberName} ${filters.minEmber}+` : `any ${emberName}`;
         detail = `${emberLabel}${flagged ? ` · ${flagged.toLocaleString()} not to miss` : ''}`;
       }
       setStatus(`${count} · ${timeframeLabel} · ${detail}${truncation}`);
       renderStories();
+      updateCounterfactualPanel();
     }
 
     async function fetchStories() {
@@ -1848,12 +3177,38 @@
       renderSkeletons();
 
       try {
-        const results = await Promise.all(
-          windowQueries(filters).map(query => fetchWindow(query, signal))
-        );
+        const shouldRescueFrontPage = filters.timeframe <= 259200;
+        const [results, frontPageHits] = await Promise.all([
+          Promise.all(windowQueries(filters).map(query => fetchWindow(query, signal))),
+          shouldRescueFrontPage ? fetchFrontPageHits(signal) : Promise.resolve([])
+        ]);
         if (requestId !== state.requestId) return;
-        const hits = results.flatMap(result => result.hits);
-        state.hits = [...new Map(hits.map(hit => [String(hit.objectID), hit])).values()];
+        const windowHits = results.flatMap(result => result.hits);
+        const nowSeconds = Date.now() / 1000;
+        const allClockHits = [...new Map(
+          [...windowHits, ...frontPageHits].map(hit => [String(hit.objectID), hit])
+        ).values()];
+        state.clockHits = allClockHits;
+
+        const windowMap = new Map(windowHits.map(hit => [String(hit.objectID), hit]));
+        if (frontPageHits.length) {
+          const clock = buildItemClock(allClockHits, nowSeconds);
+          const minPts = MIN_POINTS_BY_TIMEFRAME[filters.timeframe] ?? DEFAULT_MIN_POINTS;
+          for (const fpHit of frontPageHits) {
+            const id = String(fpHit.objectID);
+            if (windowMap.has(id)) {
+              windowMap.set(id, { ...windowMap.get(id), _liveFrontPage: true });
+              continue;
+            }
+            if (Number(fpHit.points || 0) < minPts) continue;
+            const xray = analyzeThread(fpHit, clock, nowSeconds);
+            if (xray.isSecondChance && (nowSeconds - xray.frontPageAt) <= filters.timeframe) {
+              windowMap.set(id, fpHit);
+            }
+          }
+        }
+
+        state.hits = [...windowMap.values()];
         state.isTruncated = results.some(result => result.truncated);
         applyResults(filters);
       } catch (error) {
@@ -1908,7 +3263,22 @@
       slider.addEventListener('input', () => previewEmberParam(slider));
       slider.addEventListener('change', () => commitEmberParam(slider));
     });
-    elements.paramReset.addEventListener('click', () => applyEmberConfig({ ...EMBER_DEFAULTS }));
+    [elements.engineV1, elements.engineV2].forEach(radio => {
+      radio?.addEventListener('change', () => {
+        if (radio.checked) applyEmberConfig(state.ember, radio.value);
+      });
+    });
+    [elements.explainerEmber, elements.explainerCraft].forEach(radio => {
+      radio?.addEventListener('change', () => {
+        if (radio.checked) setExplainerLens(radio.value);
+      });
+    });
+    elements.tasteToggle?.addEventListener('click', () => {
+      state.tasteOpen = !state.tasteOpen;
+      elements.tasteToggle.setAttribute('aria-expanded', String(state.tasteOpen));
+      updateCounterfactualPanel();
+    });
+    elements.paramReset.addEventListener('click', () => applyEmberConfig({ ...EMBER_DEFAULTS }, 'v2'));
     elements.missShare.addEventListener('click', shareMisses);
     elements.filterToggle.addEventListener('click', () => {
       const isExpanded = elements.filterShell.classList.toggle('is-expanded');
