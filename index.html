@@ -194,6 +194,7 @@
     .formula-stack {
       margin: 16px 0 14px;
       overflow-x: auto;
+      overflow-y: hidden;
     }
 
     /* Three tiers: the score, the three parts it subtracts, and the helpers
@@ -433,6 +434,80 @@
       background: var(--accent);
       color: var(--accent-contrast);
       box-shadow: none;
+    }
+
+    .lens-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 720px) {
+      .lens-grid { grid-template-columns: 1fr; }
+    }
+
+    .lens-card {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: 0.78rem;
+      line-height: 1.45;
+    }
+
+    .lens-card-title {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 4px;
+      color: var(--heading);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .lens-card-title.ember-tone { color: var(--accent); }
+    .lens-card-title.craft-tone { color: var(--positive); }
+
+    .lens-card p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .explainer-switch {
+      margin-bottom: 14px;
+      border-radius: 999px;
+      background: var(--surface);
+    }
+
+    .explainer-switch .segment-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 34px;
+      padding-inline: 14px;
+      font-size: 0.78rem;
+    }
+
+    .explainer-switch .segment-label + input + .segment-label { border-left: 0; }
+
+    #explainer-ember:checked + .segment-label {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      box-shadow: none;
+    }
+
+    #explainer-craft:checked + .segment-label {
+      background: var(--positive);
+      color: var(--accent-contrast);
+      box-shadow: none;
+    }
+
+    .explainer-pane[hidden] { display: none; }
+
+    .formula-headline.craft-headline {
+      border-color: color-mix(in srgb, var(--positive) 40%, var(--border));
     }
 
     .counterfactual-panel {
@@ -1200,8 +1275,31 @@
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Use light theme" title="Change theme">☀</button>
     </div>
     <details class="formula-panel">
-      <summary class="formula-toggle"><svg class="formula-chevron" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 2.5 11 8l-5.5 5.5-1.4-1.4L8.2 8 4.1 3.9z" /></svg>How Ember works</summary>
+      <summary class="formula-toggle"><svg class="formula-chevron" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5.5 2.5 11 8l-5.5 5.5-1.4-1.4L8.2 8 4.1 3.9z" /></svg>How Ember &amp; Craft work</summary>
       <div class="formula-body">
+        <div class="lens-grid">
+          <div class="lens-card">
+            <div class="lens-card-title ember-tone"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.6 4.6h12.8l6.4 8L16 28.4 3.2 12.6z" opacity=".32" /><path d="M9.6 4.6h12.8l-3.2 8h-6.4z" /><path d="M12.8 12.6 16 28.4l3.2-15.8z" opacity=".8" /></svg>Ember — Conversations</div>
+            <p>Daily driver for broad HN discussions. Rewards endorsement and independent root voices while damping flamewars (<b>v2</b> active by default; <b>v1</b> available below).</p>
+          </div>
+          <div class="lens-card">
+            <div class="lens-card-title craft-tone"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 3l3.6 9.4L29 16l-9.4 3.6L16 29l-3.6-9.4L3 16l9.4-3.6z" opacity=".9" /></svg>Craft — Quiet Artifacts</div>
+            <p>Orthogonal read-through lens (~4&#215; shorter feed). Surfaces technical repos, demos, papers, and essays where builders upvote rather than debate.</p>
+          </div>
+          <div class="lens-card">
+            <div class="lens-card-title">Comments — Raw Audit</div>
+            <p>Unopinionated comment-count sort. Tags stories below your Ember floor with <b>Ember hid this</b> so you can verify what the score left out.</p>
+          </div>
+        </div>
+
+        <div class="segmented-control explainer-switch" style="--segments: 2" role="radiogroup" aria-label="Scoring lens details">
+          <input id="explainer-ember" name="explainerLens" type="radio" value="ember" checked />
+          <label class="segment-label" for="explainer-ember"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9.6 4.6h12.8l6.4 8L16 28.4 3.2 12.6z" opacity=".32" /><path d="M9.6 4.6h12.8l-3.2 8h-6.4z" /><path d="M12.8 12.6 16 28.4l3.2-15.8z" opacity=".8" /></svg>Ember formula &amp; lab</label>
+          <input id="explainer-craft" name="explainerLens" type="radio" value="craft" />
+          <label class="segment-label" for="explainer-craft"><svg class="ember-mark" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true" focusable="false"><path d="M16 3l3.6 9.4L29 16l-9.4 3.6L16 29l-3.6-9.4L3 16l9.4-3.6z" opacity=".9" /></svg>Craft formula &amp; X-Ray</label>
+        </div>
+
+        <div class="explainer-pane" id="explainer-pane-ember">
         <p>Ember estimates how much attention a story will end up deserving, then subtracts what looks like noise rather than interest. Scores are absolute and logarithmic: the same number means the same thing in every timeframe. Before penalties, each <b>+1</b> is an e-fold increase in the weighted reception index; when points and comments grow together, that is roughly 1.95&#215; both.</p>
 
         <div class="formula-stack">
@@ -1301,7 +1399,6 @@
           <dt class="sub">damping</dt><dd class="sub">A high ratio only means pile-on while few people have endorsed the story. Once many have, the same ratio describes a widely approved but divisive piece, so the penalty shrinks. Floored at 0.5 so endorsement can forgive at most half the penalty and extra heat still lowers the score.</dd>
           <dt class="sub">points, comments</dt><dd class="sub">What the story has collected so far.</dd>
           <dt class="sub">age</dt><dd class="sub">Hours since reaching the front page (rescued via global item-ID clock for Second-Chance Pool stories, otherwise submission age).</dd>
-          <dt class="sub">Craft &amp; X-Ray</dt><dd class="sub">Monotonic HN item IDs reconstruct root-comment arrival curves and thread breadth (wide agora vs deep trench) with zero extra requests. <b>Craft</b> mode uses those signals to isolate quiet builds, repos, papers, and essays from debate trenches and wire news.</dd>
         </dl>
 
         <div class="engine-row">
@@ -1377,6 +1474,74 @@
         <div class="miss-tools">
           <button class="param-reset" id="miss-share" type="button">Share marked misses</button>
           <span class="miss-summary" id="miss-summary">Mark hidden stories in Comments mode, then share a small JSON file when convenient.</span>
+        </div>
+        </div>
+
+        <div class="explainer-pane" id="explainer-pane-craft" hidden>
+          <p><b>Craft</b> answers a separate curation question from Ember: <i>which primary technical artifacts did builders quietly read, star, and upvote without getting pulled into a debate?</i> Scores are calibrated onto the same <b>7.5+</b> to <b>9.5+</b> ladder (<b>9.5+</b> earns <b>pure craft</b>), and quiet gems hidden below your active Ember floor carry a green <b>rescued</b> pill. Participatory <i>Ask HN</i> and <i>Tell HN</i> threads belong in Ember and score <b>0</b> here.</p>
+
+          <div class="formula-stack">
+            <div class="formula-headline craft-headline">
+              <math display="block">
+                <mrow>
+                  <mi>Craft</mi><mo>=</mo>
+                  <mo>(</mo><mi>reception</mi><mo>+</mo><mi>prior</mi><mo>&#8722;</mo><mi>chatter</mi><mo>&#8722;</mo><mi>depth</mi><mo>)</mo>
+                  <mo>&#8901;</mo><mi>gate</mi>
+                </mrow>
+              </math>
+            </div>
+
+            <div class="formula-group">
+              <p class="formula-group-label">Where</p>
+              <div class="formula-rows">
+                <math display="block">
+                  <mrow>
+                    <mi>reception</mi><mo>=</mo>
+                    <mn>0.92</mn><mo>&#8901;</mo><mi>ln</mi><mo>(</mo><mi>tempered</mi><mo>+</mo><mn>1</mn><mo>)</mo>
+                    <mo>+</mo><mn>0.56</mn><mo>&#8901;</mo><mi>ln</mi><mo>(</mo><mi>roots</mi><mo>+</mo><mn>1</mn><mo>)</mo>
+                    <mo>+</mo><mn>2.12</mn>
+                  </mrow>
+                </math>
+
+                <math display="block">
+                  <mrow>
+                    <mi>chatter</mi><mo>=</mo><mn>2.5</mn><mo>&#8901;</mo>
+                    <mi>softplus</mi><mo>(</mo><mi>ln</mi><mo>(</mo><mfrac><mi>ratio</mi><mn>0.24</mn></mfrac><mo>)</mo><mo>)</mo>
+                  </mrow>
+                </math>
+
+                <math display="block">
+                  <mrow>
+                    <mi>depth</mi><mo>=</mo><mn>2.0</mn><mo>&#8901;</mo>
+                    <mi>softplus</mi><mo>(</mo><mi>ln</mi><mo>(</mo><mfrac><mrow><mi>comments</mi><mo>/</mo><mi>roots</mi></mrow><mn>2.1</mn></mfrac><mo>)</mo><mo>)</mo>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+
+            <div class="formula-group formula-group-minor">
+              <div class="formula-rows">
+                <math display="block">
+                  <mrow>
+                    <mi>tempered</mi><mo>=</mo>
+                    <mfrac><mrow><mn>900</mn><mo>&#8901;</mo><mi>points</mi></mrow><mrow><mi>points</mi><mo>+</mo><mn>900</mn></mrow></mfrac>
+                    <mo>+</mo><mn>0.25</mn><mo>&#8901;</mo><mi>points</mi>
+                  </mrow>
+                </math>
+              </div>
+            </div>
+          </div>
+
+          <p class="formula-heading">Signals &amp; Thread X-Ray</p>
+          <dl class="formula-terms">
+            <dt>reception</dt><dd>Combines age-projected <span class="sub">tempered</span> points with independent root voices (<span class="sub">roots</span>). Softening viral runaway past ~900 points lets a 250-point compiler, shader, or hardware <i>Show HN</i> compete fairly with a 3,000-point platform controversy.</dd>
+            <dt>chatter</dt><dd>Starts discounting once comments-per-point pass 0.24 — rewarding pieces readers study and bookmark over topics that trigger rapid-fire commentary.</dd>
+            <dt>depth</dt><dd>Compares total comments against independent top-level roots (<code>story.children</code>). Forty independent builder notes (<b>1.3&#215; wide</b>) score cleanly; forty back-and-forth replies inside six argument chains (<b>6.7&#215; deep</b>) are penalized.</dd>
+            <dt>prior</dt><dd>Adds <b>+0.55</b> for code repos, research archives, interactive demos, <code>.edu</code>, <code>[pdf]</code>, and <i>Show HN</i>; subtracts <b>&#8722;1.45</b> for breaking-news wire domains, social feeds, and <code>.gov</code> policy links, plus <b>&#8722;0.55</b> for rhetorical question headlines.</dd>
+            <dt>gate</dt><dd>Smoothly suppresses moderator-merged duplicate stubs (e.g. 1,700 points with 4 stray comments) while letting young Show HNs surface immediately.</dd>
+            <dt class="sub">Item-ID Clock</dt><dd class="sub">Hacker News assigns one global monotonically increasing integer ID to every story and comment. Interpolating a story's root-comment IDs against already-loaded story timestamps reconstructs comment arrival times (~14 s median precision, zero extra API calls) to render 12-bin pulse sparklines, <b>wide</b> / <b>deep</b> / <b>merged</b> pills, and Second-Chance Pool front-page rescues (<b>&#9889; front page Xh ago</b>).</dd>
+            <dt class="sub">Shared knobs</dt><dd class="sub"><span class="param">emberMaturity</span> (early accumulation time constant) and <span class="param">emberBar</span> (<b>pure craft</b> badge bar) from the Ember tab apply here as well.</dd>
+          </dl>
         </div>
       </div>
     </details>
@@ -1557,6 +1722,10 @@
       groupComments: document.getElementById('group-comments'),
       engineV1: document.getElementById('engine-v1'),
       engineV2: document.getElementById('engine-v2'),
+      explainerEmber: document.getElementById('explainer-ember'),
+      explainerCraft: document.getElementById('explainer-craft'),
+      explainerPaneEmber: document.getElementById('explainer-pane-ember'),
+      explainerPaneCraft: document.getElementById('explainer-pane-craft'),
       counterfactualSummary: document.getElementById('counterfactual-summary'),
       diffColumns: document.getElementById('diff-columns'),
       tasteToggle: document.getElementById('taste-toggle'),
@@ -2550,6 +2719,14 @@
       };
     }
 
+    function setExplainerLens(lens) {
+      const showCraft = lens === 'craft';
+      if (elements.explainerEmber) elements.explainerEmber.checked = !showCraft;
+      if (elements.explainerCraft) elements.explainerCraft.checked = showCraft;
+      if (elements.explainerPaneEmber) elements.explainerPaneEmber.hidden = showCraft;
+      if (elements.explainerPaneCraft) elements.explainerPaneCraft.hidden = !showCraft;
+    }
+
     function syncModeControls() {
       const mode = elements.form.querySelector('input[name="mode"]:checked')?.value || 'ember';
       elements.groupEmber.hidden = mode === 'comments';
@@ -2557,6 +2734,7 @@
       if (elements.legendScore) {
         elements.legendScore.textContent = mode === 'craft' ? 'Minimum Craft' : 'Minimum Ember';
       }
+      setExplainerLens(mode === 'craft' ? 'craft' : 'ember');
     }
 
     function selectFilter(name, value, fallback) {
@@ -3088,6 +3266,11 @@
     [elements.engineV1, elements.engineV2].forEach(radio => {
       radio?.addEventListener('change', () => {
         if (radio.checked) applyEmberConfig(state.ember, radio.value);
+      });
+    });
+    [elements.explainerEmber, elements.explainerCraft].forEach(radio => {
+      radio?.addEventListener('change', () => {
+        if (radio.checked) setExplainerLens(radio.value);
       });
     });
     elements.tasteToggle?.addEventListener('click', () => {

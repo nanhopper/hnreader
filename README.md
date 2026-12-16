@@ -12,7 +12,7 @@ The HN front page ranks stories by a points/time decay formula, and raw sorts ha
 - ✦ **Craft mode** — isolates quiet technical repos, demos, papers, and essays (`rescued` badges mark silent gems below the Ember floor)
 - 🔬 **Comments mode** — audit Ember by browsing raw comment thresholds, with everything Ember would have hidden marked
 - 🩻 **Zero-request Thread X-Ray** — reconstructs root-comment timestamps (~14 s median precision) from monotonic HN item IDs to render 12-bin conversation-pulse sparklines, `wide` / `deep` / `merged` thread-shape pills, and Second-Chance Pool front-page rescues (`⚡ front page Xh ago`)
-- 🎛️ **How Ember works** — in-app formula explainer, live counterfactual slider diff, `Ember v2 / v1` engine switch, and a **Blind A/B taste check**
+- 🎛️ **How Ember & Craft work** — in-app explainer with side-by-side Ember and Craft formulas, live counterfactual slider diff, `Ember v2 / v1` engine switch, and a **Blind A/B taste check**
 - 🔎 Find and rank HN stories over 24 h / 3 d / 7 d / 30 d windows
 - ⏱️ Trim the list to the time you actually have with a minimum-Ember threshold
 - 🔗 Open the original submission from its headline or jump straight to the HN comments
@@ -75,7 +75,7 @@ Because Hacker News assigns every story and comment a single global monotonicall
 - **Root-breadth bonus & consensus stub guard** — rewards independent top-level voices (`story.children.length`) and prevents moderator-merged duplicate stubs (`1,700 pts / 4 comments`) from outranking genuine discussions, while rescuing quiet high-upvote technical pieces (`450 pts / 50 comments`).
 - **Gentler multi-week staleness (`0.10` vs `0.25`)** so landmark essays stay visible in `7d` and `30d` windows.
 
-Open **How Ember works** to toggle between `Ember v2` and `Ember v1 (legacy)` (`?emberEngine=v1`), inspect the live counterfactual diff (`+promoted / −dropped`), or run a **Blind A/B taste check** on boundary disagreements with scores hidden.
+Open **How Ember & Craft work** to toggle between `Ember v2` and `Ember v1 (legacy)` (`?emberEngine=v1`), inspect the live counterfactual diff (`+promoted / −dropped`), or run a **Blind A/B taste check** on boundary disagreements with scores hidden.
 
 Where the disagreement actually lives, measured live over 7 days:
 
@@ -101,7 +101,7 @@ The **Minimum Ember** control is the volume knob: pick the floor that matches th
 
 ### Tuning
 
-Open **How Ember works** in the header for the formula, the terms, and a slider for each parameter. Dragging previews the value; releasing rescores the stories already loaded, saves the setting and writes it to the URL, so a tuned setup stays bookmarkable. **Reset to defaults** restores all five.
+Open **How Ember & Craft work** in the header for the side-by-side Ember and Craft formulas, the terms, and a slider for each parameter. Dragging previews the value; releasing rescores the stories already loaded, saves the setting and writes it to the URL, so a tuned setup stays bookmarkable. **Reset to defaults** restores all five.
 
 Ranges spanning orders of magnitude use a logarithmic track. On a linear one the `emberEndorsement` default would sit 1.5% along it, leaving the useful range a few pixels wide.
 
