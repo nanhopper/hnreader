@@ -4,13 +4,15 @@ A lightweight, single-page Hacker News digest that surfaces the few threads wort
 
 ## Why not just read the front page?
 
-The HN front page ranks stories by a points/time decay formula, and raw sorts have their own blind spots: points alone miss the thread worth reading, comments alone reward flamewars, and both systematically hide anything posted in the last few hours. This app lets you filter by timeframe and rank by **Ember**, an absolute weighted-engagement score — with a second **Comments** mode that exists to check Ember's work.
+The HN front page ranks stories by a points/time decay formula, and raw sorts have their own blind spots: points alone miss the thread worth reading, comments alone reward flamewars, and both systematically hide anything posted in the last few hours. This app lets you filter by timeframe and rank by **Ember**, an absolute weighted-engagement score — alongside a **Craft** lens for quiet technical builds, papers, and essays, and a **Comments** mode that exists to check Ember's work.
 
 ## Features
 
-- 💎 **Ember** — an absolute score that ranks the few stories you shouldn't miss today
-- 🔬 **Comments mode** — audit Ember by browsing the raw comment thresholds, with everything Ember would have hidden marked
-- 🎛️ **How Ember works** — an in-app panel with the formula, the terms, and a slider per parameter so you can retune the score and watch the list rescore
+- 💎 **Ember (v2)** — breadth-aware, maturity-projected score that ranks the few conversations you shouldn't miss
+- ✦ **Craft mode** — isolates quiet technical repos, demos, papers, and essays (`rescued` badges mark silent gems below the Ember floor)
+- 🔬 **Comments mode** — audit Ember by browsing raw comment thresholds, with everything Ember would have hidden marked
+- 🩻 **Zero-request Thread X-Ray** — reconstructs root-comment timestamps (~14 s median precision) from monotonic HN item IDs to render 12-bin conversation-pulse sparklines, `wide` / `deep` / `merged` thread-shape pills, and Second-Chance Pool front-page rescues (`⚡ front page Xh ago`)
+- 🎛️ **How Ember works** — in-app formula explainer, live counterfactual slider diff, `Ember v2 / v1` engine switch, and a **Blind A/B taste check**
 - 🔎 Find and rank HN stories over 24 h / 3 d / 7 d / 30 d windows
 - ⏱️ Trim the list to the time you actually have with a minimum-Ember threshold
 - 🔗 Open the original submission from its headline or jump straight to the HN comments
@@ -48,18 +50,32 @@ The $0.5$ floor on $d(P)$ and the $1.5$ minimum for $w$ are load-bearing. The ma
 
 The scale is **absolute and logarithmic**: a score means the same thing in every timeframe. Before penalties, magnitude is the logarithm of the weighted reception index $(\hat P+1)\sqrt{\hat C+1}$, so every $+1$ is an $e$-fold increase in that index. If points and comments grow together, $+1$ corresponds to roughly $1.95\times$ both counts. Typical values run from 4 to 11. Stories at or above `emberBar` are badged **don't miss** — an absolute threshold, not a top-N, so on a dull day it correctly returns nothing.
 
-### Two modes
+### Three modes & zero-request Thread X-Ray
 
-Ember is a set of unfitted guesses about what makes a story worth reading. Trusting it blindly is how you stop noticing that it is wrong. So the threshold control has two modes, and the second one exists to catch the first one failing.
+Ember is a set of explicit assumptions about what makes a conversation worth catching. Two companion modes complement it: **Craft** optimizes for quiet read-through appreciation rather than discussion, and **Comments** audits what Ember left out.
 
 | Mode | Threshold | What it is for |
 |---|---|---|
-| **Ember** | Minimum Ember | The daily driver. A short, ranked list. |
-| **Comments** | Minimum comments | The audit. The raw HN signal, unopinionated. |
+| **Ember** | Minimum Ember | Daily driver (`Ember v2` by default). Balances approval, breadth of independent root voices, and smooth pile-on damping. |
+| **Craft** | Minimum Craft | Quiet technical read-through (`~5` stories/day, `~23`/week at `8.5+`). Rewards low chatter ratios, flat reply trees ($\le 2.1\times$ replies/root), and primary artifacts while discounting wire news and argument trenches. Marks quiet gems below your Ember floor as `rescued`. |
+| **Comments** | Minimum comments | Unopinionated raw-comment audit. Stories below your Ember floor are tagged `Ember hid this` with a local `Ember missed this` export marker. |
 
-The workflow is a set difference. Read in Ember mode, then flip to Comments mode for a quick second pass. Anything Ember would have excluded is tagged **Ember hid this**, so you are not mentally diffing two lists — you are looking at exactly the stories the score decided against, and judging whether it was right.
+Because Hacker News assigns every story and comment a single global monotonically increasing integer ID, each story's `children` array of root-comment IDs can be interpolated against the `(objectID, created_at_i)` pairs already loaded in the window (~14-second median timestamp accuracy, zero extra API calls). That powers:
 
-Two outcomes, both useful: you find something good in the hidden set, which means the score is mistuned and [the constants](#tuning) need work; or you do not, which is evidence Ember is earning its place.
+- **Thread topology pills** — `wide` agora (many independent voices), `deep` trench (nested back-and-forth debates), and `merged` moderator-stub detection (linking to the active canonical sibling when loaded).
+- **Conversation-pulse sparklines** — 12-bin root-comment arrival curves highlighting threads still actively buzzing.
+- **Second-Chance Pool rescue** — `tags=front_page` cross-referencing plus root-comment onset detection surfaces older submissions that just reached the front page (`⚡ front page Xh ago`) and evaluates their maturity from front-page arrival rather than submission time.
+
+### Ember v2 improvements & in-app A/B lab
+
+`Ember v2` refines the baseline `v1` formula while keeping all five tunable parameters (`emberHeat`, `emberWeight`, `emberMaturity`, `emberEndorsement`, `emberBar`) on the same logarithmic scale:
+
+- **Smooth $C^\infty$ softplus heat curve** instead of a sharp V-cusp at `r = emberHeat`.
+- **Log-endorsement damping** across the full 150–3,000 point range (avoiding saturation at 150 points) while preserving strict inverted-U flamewar decline across all slider weights.
+- **Root-breadth bonus & consensus stub guard** — rewards independent top-level voices (`story.children.length`) and prevents moderator-merged duplicate stubs (`1,700 pts / 4 comments`) from outranking genuine discussions, while rescuing quiet high-upvote technical pieces (`450 pts / 50 comments`).
+- **Gentler multi-week staleness (`0.10` vs `0.25`)** so landmark essays stay visible in `7d` and `30d` windows.
+
+Open **How Ember works** to toggle between `Ember v2` and `Ember v1 (legacy)` (`?emberEngine=v1`), inspect the live counterfactual diff (`+promoted / −dropped`), or run a **Blind A/B taste check** on boundary disagreements with scores hidden.
 
 Where the disagreement actually lives, measured live over 7 days:
 
@@ -111,7 +127,7 @@ Hidden stories also have an **Ember missed this** control. It stores only the st
 
 The Algolia endpoint returns at most 1,000 hits, newest first, so an unfiltered 30-day query would silently discard everything older than its first thousand results. Each timeframe therefore carries a minimum-points prefilter (24 h → 5, 3 d → 10, 7 d → 20, 30 d → 200) chosen to keep the window under that cap.
 
-A high floor would otherwise hide fresh stories that the maturity projection already rates highly — a six-hour-old story on 199 points and 239 comments clears the default floor yet sits below the 30-day prefilter. Any window whose floor exceeds the 24-hour floor therefore issues a second query covering the last 24 hours at the lower floor. The 30-day view at the low 7.5 floor also adds a bounded 10-day query at 100 points: below that point count an older story cannot clear 7.5, while the query remains safely under the API cap. Results are merged and deduplicated before scoring.
+A high floor would otherwise hide fresh stories that the maturity projection already rates highly — a six-hour-old story on 199 points and 239 comments clears the default floor yet sits below the 30-day prefilter. Any window whose floor exceeds the 24-hour floor therefore issues a second query covering the last 24 hours at the lower floor. The 30-day view at the low 7.5 floor (and in Craft mode, where 120-point builds can outscore 1,000-point debates) also adds a bounded 10-day query at 100 points: below that point count an older story cannot clear 7.5, while the query remains safely under the API cap. On `24h` and `3d` windows, a lightweight `tags=front_page` fetch also rescues Second-Chance Pool stories submitted days earlier that just reached the front page. Results are merged and deduplicated before scoring.
 
 Stories that are both old and below their window's floor are still not retrieved; the cap makes some floor unavoidable. If a window ever does exceed 1,000 matches, the status bar says `first 1,000 matches` rather than failing silently.
 

@@ -8,6 +8,10 @@ const grab = name => {
 const constants = html.slice(html.indexOf('const EMBER_DEFAULTS'), html.indexOf('const state ='));
 const {
   emberScore,
+  emberScoreV2,
+  craftScore,
+  buildItemClock,
+  analyzeThread,
   EMBER_DEFAULTS,
   MIN_POINTS_BY_TIMEFRAME,
   DEFAULT_MIN_POINTS,
@@ -17,8 +21,8 @@ const {
   LOW_FLOOR_RESCUE_MIN_POINTS,
   LOW_FLOOR_RESCUE_MAX_EMBER
 } = new Function(
-  `${constants}\n${grab('emberScore')}\n`
-  + 'return { emberScore, EMBER_DEFAULTS, MIN_POINTS_BY_TIMEFRAME, DEFAULT_MIN_POINTS, '
+  `${constants}\n${grab('buildItemClock')}\n${grab('analyzeThread')}\n${grab('emberScore')}\n${grab('emberScoreV2')}\n${grab('craftScore')}\n`
+  + 'return { emberScore, emberScoreV2, craftScore, buildItemClock, analyzeThread, EMBER_DEFAULTS, MIN_POINTS_BY_TIMEFRAME, DEFAULT_MIN_POINTS, '
   + 'RECENT_BAND_SECONDS, LOW_FLOOR_RESCUE_TIMEFRAME_SECONDS, LOW_FLOOR_RESCUE_SECONDS, '
   + 'LOW_FLOOR_RESCUE_MIN_POINTS, LOW_FLOOR_RESCUE_MAX_EMBER };'
 )();
@@ -41,9 +45,9 @@ function windowQueries(filters) {
   if (timeframe > RECENT_BAND_SECONDS && minPoints > bandMinPoints) {
     queries.push({ since: now - RECENT_BAND_SECONDS, minPoints: bandMinPoints });
   }
-  if (filters.mode === 'ember'
-    && timeframe === LOW_FLOOR_RESCUE_TIMEFRAME_SECONDS
-    && filters.minEmber <= LOW_FLOOR_RESCUE_MAX_EMBER) {
+  if (timeframe === LOW_FLOOR_RESCUE_TIMEFRAME_SECONDS
+    && (filters.mode === 'craft'
+      || (filters.mode === 'ember' && filters.minEmber <= LOW_FLOOR_RESCUE_MAX_EMBER))) {
     queries.push({
       since: now - LOW_FLOOR_RESCUE_SECONDS,
       minPoints: LOW_FLOOR_RESCUE_MIN_POINTS
@@ -75,19 +79,28 @@ async function fetchWindow(query) {
   };
 }
 
-async function load(timeframe) {
-  const results = await Promise.all(windowQueries({ timeframe, mode: 'ember', minEmber: 0 }).map(fetchWindow));
+async function load(timeframe, mode = 'ember', minEmber = 0) {
+  const results = await Promise.all(windowQueries({ timeframe, mode, minEmber }).map(fetchWindow));
   const hits = results.flatMap(r => r.hits);
   const unique = [...new Map(hits.map(h => [String(h.objectID), h])).values()];
+  const clock = buildItemClock(unique, now);
   return {
     minPoints: results.map(r => r.minPoints).join(' + '),
     nbHits: results.map(r => r.nbHits).join(' + '),
     truncated: results.some(r => r.truncated),
-    scored: unique.map(s => ({ ...s, ember: emberScore(s, now, EMBER_DEFAULTS) }))
+    scored: unique.map(s => {
+      const enriched = { ...s, _xray: analyzeThread(s, clock, now) };
+      return {
+        ...enriched,
+        ember: emberScoreV2(enriched, now, EMBER_DEFAULTS),
+        craft: craftScore(enriched, now, EMBER_DEFAULTS)
+      };
+    })
   };
 }
 
 const rows = [];
+const craftRows = [];
 let failures = [];
 const rescueQueries = windowQueries({
   timeframe: LOW_FLOOR_RESCUE_TIMEFRAME_SECONDS,
@@ -96,6 +109,14 @@ const rescueQueries = windowQueries({
 });
 if (!rescueQueries.some(query => query.minPoints === LOW_FLOOR_RESCUE_MIN_POINTS)) {
   failures.push('30d/7.5 Ember mode is missing its bounded low-floor rescue query');
+}
+const craftRescueQueries = windowQueries({
+  timeframe: LOW_FLOOR_RESCUE_TIMEFRAME_SECONDS,
+  mode: 'craft',
+  minEmber: 8.5
+});
+if (!craftRescueQueries.some(query => query.minPoints === LOW_FLOOR_RESCUE_MIN_POINTS)) {
+  failures.push('30d Craft mode is missing its bounded low-floor rescue query');
 }
 const strictQueries = windowQueries({
   timeframe: LOW_FLOOR_RESCUE_TIMEFRAME_SECONDS,
@@ -106,15 +127,27 @@ if (strictQueries.some(query => query.minPoints === LOW_FLOOR_RESCUE_MIN_POINTS)
   failures.push('30d strict Ember mode runs the unnecessary low-floor rescue query');
 }
 for (const [label, timeframe] of Object.entries(timeframes)) {
-  const { minPoints, nbHits, truncated, scored } = await load(timeframe);
+  const { minPoints, nbHits, truncated, scored } = await load(timeframe, 'ember', 0);
   const row = { window: label, 'points>=': minPoints, nbHits, truncated: truncated ? 'YES' : 'no' };
   for (const floor of floors) row[floor === 0 ? 'Any' : `${floor}+`] = scored.filter(s => s.ember >= floor).length;
   row['flagged (>=9.5)'] = scored.filter(s => s.ember >= EMBER_DEFAULTS.bar).length;
   rows.push(row);
+
+  const craftRow = { window: label, 'points>=': minPoints, nbHits, truncated: truncated ? 'YES' : 'no' };
+  for (const floor of floors) craftRow[floor === 0 ? 'Any' : `${floor}+`] = scored.filter(s => s.craft >= floor).length;
+  craftRow['pure craft (>=9.5)'] = scored.filter(s => s.craft >= EMBER_DEFAULTS.bar).length;
+  craftRow[`rescued (<${AUDIT_EMBER_FLOOR} Ember)`] = scored.filter(
+    s => s.craft >= AUDIT_EMBER_FLOOR && s.ember < AUDIT_EMBER_FLOOR
+  ).length;
+  craftRows.push(craftRow);
+
   if (truncated) failures.push(`${label} window truncated at the 1,000-hit cap (nbHits=${nbHits})`);
 }
-console.log(`Stories surviving each Ember floor. Badge bar = ${EMBER_DEFAULTS.bar}.\n`);
+console.log(`Stories surviving each Ember v2 floor. Badge bar = ${EMBER_DEFAULTS.bar}.\n`);
 console.table(rows);
+
+console.log(`\nCraft mode. Quiet technical builds/essays surviving each floor.\n`);
+console.table(craftRows);
 
 // Comments mode adds a num_comments>= query, which is a separate cap risk:
 // it is not bounded by points, so a wide window could exceed 1,000 hits.
@@ -127,9 +160,13 @@ for (const [label, timeframe] of Object.entries(timeframes)) {
     const results = await Promise.all(queries.map(fetchWindow));
     const commentQuery = results.find(r => r.bound.startsWith('num_comments'));
     const unique = [...new Map(results.flatMap(r => r.hits).map(h => [String(h.objectID), h])).values()];
+    const clock = buildItemClock(unique, now);
     const scored = unique
       .filter(s => Number(s.num_comments || 0) >= minComments)
-      .map(s => ({ ...s, ember: emberScore(s, now, EMBER_DEFAULTS) }));
+      .map(s => {
+        const enriched = { ...s, _xray: analyzeThread(s, clock, now) };
+        return { ...enriched, ember: emberScoreV2(enriched, now, EMBER_DEFAULTS) };
+      });
     const hidden = scored.filter(s => s.ember < AUDIT_EMBER_FLOOR).length;
     auditRows.push({
       window: label,
