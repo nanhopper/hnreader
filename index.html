@@ -933,6 +933,11 @@
       transform: translateY(-1px);
     }
 
+    .story-card.preview-open {
+      border-color: var(--border-strong);
+      transform: none;
+    }
+
     .story-card.read .story-title,
     .story-card.read .story-context,
     .story-card.read .story-meta { opacity: 0.55; }
@@ -1142,10 +1147,450 @@
 
     .article-action {
       border: 1px solid var(--border);
+      background: transparent;
       color: var(--text);
+      cursor: pointer;
     }
 
     .article-action:hover { border-color: var(--border-strong); }
+
+    .preview-action[aria-expanded="true"] {
+      border-color: var(--border-strong);
+      background: var(--surface-raised);
+      color: var(--heading);
+    }
+
+    .thread-preview {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .thread-preview:focus { outline: none; }
+
+    .preview-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .preview-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .preview-close,
+    .preview-more-text,
+    .preview-more-roots {
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-raised);
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .preview-close:hover,
+    .preview-more-text:hover,
+    .preview-more-roots:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .preview-more-roots {
+      justify-self: start;
+      min-height: 32px;
+      padding-inline: 12px;
+    }
+
+    .preview-section {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .preview-section[hidden],
+    .preview-extra-roots[hidden],
+    .preview-prose[hidden],
+    .preview-default-body[hidden],
+    .preview-search-results[hidden] {
+      display: none;
+    }
+
+    .preview-default-body,
+    .preview-search-results {
+      display: grid;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .preview-filter-box {
+      display: grid;
+      gap: 5px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-raised);
+      min-width: 0;
+    }
+
+    .preview-filter-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+    }
+
+    .preview-filter-label {
+      color: var(--heading);
+      font-size: 0.76rem;
+      font-weight: 650;
+    }
+
+    .preview-filter-scope {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+    }
+
+    .preview-filter-input {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      padding: 7px 11px;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      background: var(--surface);
+      color: var(--heading);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .preview-filter-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .preview-filter-input:hover {
+      border-color: var(--border-strong);
+    }
+
+    .preview-search-status {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-search-empty {
+      margin: 0;
+      padding: 14px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-raised);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .preview-mark {
+      padding: 0 2px;
+      border-radius: 3px;
+      background: rgba(255, 122, 26, 0.28);
+      color: var(--heading);
+    }
+
+    :root[data-theme="light"] .preview-mark {
+      background: rgba(197, 75, 0, 0.16);
+      color: var(--heading);
+    }
+
+    @media (forced-colors: active) {
+      .preview-mark {
+        background: Mark;
+        color: MarkText;
+      }
+    }
+
+    .preview-matched-url {
+      margin-top: 6px;
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-matched-url a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .preview-matched-url a:hover { text-decoration: underline; }
+
+    .preview-extra-roots {
+      display: grid;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .preview-heading {
+      margin: 0;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .preview-submission,
+    .preview-card {
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-raised);
+      min-width: 0;
+    }
+
+    .preview-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 6px;
+      margin-bottom: 7px;
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .preview-meta a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .preview-meta a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .preview-author {
+      color: var(--heading);
+      font-weight: 600;
+    }
+
+    .preview-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 7px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.68rem;
+      font-weight: 650;
+      white-space: nowrap;
+    }
+
+    .preview-tag.accent-tag {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .preview-tag.maker-tag {
+      border-color: color-mix(in srgb, var(--positive) 45%, var(--border));
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    .preview-prose {
+      display: grid;
+      gap: 8px;
+      color: var(--text);
+      font-size: 0.86rem;
+      line-height: 1.52;
+      overflow-wrap: anywhere;
+      min-width: 0;
+    }
+
+    .preview-prose p { margin: 0; }
+
+    .preview-prose a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .preview-prose a:hover { text-decoration: underline; }
+
+    .preview-quote {
+      margin: 0;
+      padding-left: 10px;
+      border-left: 2px solid var(--border-strong);
+      color: var(--text-muted);
+    }
+
+    .preview-code {
+      margin: 0;
+      padding: 9px 11px;
+      overflow-x: auto;
+      max-width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      overflow-wrap: normal;
+    }
+
+    .preview-inline-code {
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: var(--surface);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.85em;
+    }
+
+    .preview-more-text {
+      margin-top: 8px;
+    }
+
+    .preview-reply {
+      margin-top: 10px;
+      padding: 9px 0 2px 12px;
+      border-top: 1px solid var(--border);
+      border-left: 2px solid var(--border-strong);
+      min-width: 0;
+    }
+
+    .preview-parent-ctx {
+      margin-bottom: 8px;
+      padding: 7px 10px;
+      border-left: 2px solid var(--border-strong);
+      border-radius: 0 6px 6px 0;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      line-height: 1.42;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-parent-ctx a {
+      color: var(--heading);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .preview-parent-ctx a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .preview-links {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-raised);
+      min-width: 0;
+    }
+
+    .preview-links-summary {
+      padding: 9px 13px;
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 650;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .preview-links-summary::-webkit-details-marker { display: none; }
+    .preview-links-summary::marker { content: ''; }
+    .preview-links-summary:hover { color: var(--text); }
+    .preview-links[open] .formula-chevron { transform: rotate(90deg); }
+
+    .preview-links-list {
+      margin: 0;
+      padding: 0 13px 11px;
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .preview-link-item {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 2px;
+      font-size: 0.78rem;
+      min-width: 0;
+    }
+
+    .preview-link-main {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-link-main:hover { text-decoration: underline; }
+
+    .preview-link-sub {
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      overflow-wrap: anywhere;
+    }
+
+    .preview-link-sub a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .preview-link-sub a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .preview-error {
+      padding: 12px 13px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface-raised);
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 12px;
+    }
+
+    .preview-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding-top: 4px;
+      font-size: 0.76rem;
+    }
+
+    .preview-footer a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .preview-footer a:hover { text-decoration: underline; }
 
     .miss-toggle {
       min-height: 32px;
@@ -1540,6 +1985,7 @@
             <dt>prior</dt><dd>Adds <b>+0.55</b> for code repos, research archives, interactive demos, <code>.edu</code>, <code>[pdf]</code>, and <i>Show HN</i>; subtracts <b>&#8722;1.45</b> for breaking-news wire domains, social feeds, and <code>.gov</code> policy links, plus <b>&#8722;0.55</b> for rhetorical question headlines.</dd>
             <dt>gate</dt><dd>Smoothly suppresses moderator-merged duplicate stubs (e.g. 1,700 points with 4 stray comments) while letting young Show HNs surface immediately.</dd>
             <dt class="sub">Item-ID Clock</dt><dd class="sub">Hacker News assigns one global monotonically increasing integer ID to every story and comment. Interpolating a story's root-comment IDs against already-loaded story timestamps reconstructs comment arrival times (~14 s median precision, zero extra API calls) to render 12-bin pulse sparklines, <b>wide</b> / <b>deep</b> / <b>merged</b> pills, and Second-Chance Pool front-page rescues (<b>&#9889; front page Xh ago</b>).</dd>
+            <dt class="sub">Preview thread</dt><dd class="sub">Fetches zero comments until opened. Clicking <b>Preview thread</b> joins Algolia's comment tree (arrival order) with HN's Firebase <code>kids</code> list (live HN comment order, plus up to 3 top-reply lookups) to show submission text, <b>HN-ranked comments</b> with <b>Late arrival</b> annotations when late roots reach the top, <b>Submitter &amp; author replies</b> with parent context, collapsed <b>Links mentioned</b>, and in-memory <b>Filter loaded comments</b> on larger threads (including 350+ comment threads that HN paginates across multiple pages).</dd>
             <dt class="sub">Shared knobs</dt><dd class="sub"><span class="param">emberMaturity</span> (early accumulation time constant) and <span class="param">emberBar</span> (<b>pure craft</b> badge bar) from the Ember tab apply here as well.</dd>
           </dl>
         </div>
@@ -1690,6 +2136,21 @@
     const LOW_FLOOR_RESCUE_MIN_POINTS = 100;
     const LOW_FLOOR_RESCUE_MAX_EMBER = 7.5;
     const EMBER_MISSES_SCHEMA_VERSION = 1;
+    const PREVIEW_MAX_NODES = 4000;
+    const PREVIEW_ROOT_LIMIT = 3;
+    const PREVIEW_EXTRA_ROOT_LIMIT = 3;
+    const PREVIEW_MAKER_LIMIT = 2;
+    const PREVIEW_LINKS_LIMIT = 10;
+    const PREVIEW_CACHE_LIMIT = 8;
+    const PREVIEW_SEARCH_MIN_COMMENTS = 25;
+    const PREVIEW_SEARCH_PAGE_SIZE = 8;
+    const PREVIEW_CLAMP_BLOCKS = 3;
+    const PREVIEW_CLAMP_CHARS = 620;
+    const PREVIEW_CLAMP_CODE_LINES = 12;
+    const ARCHIVE_MIRROR_HOSTS = new Set([
+      'web.archive.org', 'archive.is', 'archive.ph', 'archive.today',
+      'archive.md', 'archive.vn', 'archive.fo', 'ghostarchive.org'
+    ]);
 
     const state = {
       stories: [],
@@ -1707,6 +2168,15 @@
       tasteIndex: 0,
       tasteTally: { v2: 0, v1: 0, tie: 0 },
       missShareError: ''
+    };
+
+    const previewState = {
+      openId: null,
+      token: 0,
+      controller: null,
+      activeDrawer: null,
+      filterTimer: 0,
+      cache: new Map()
     };
 
     const elements = {
@@ -2533,6 +3003,1984 @@
       return pill;
     }
 
+    function decodeHnEntities(text) {
+      return String(text || '').replace(/&(#x[0-9a-fA-F]+|#[0-9]+|amp|lt|gt|quot|apos);/gi, (full, ent) => {
+        const lower = ent.toLowerCase();
+        if (lower === 'amp') return '&';
+        if (lower === 'lt') return '<';
+        if (lower === 'gt') return '>';
+        if (lower === 'quot') return '"';
+        if (lower === 'apos') return "'";
+        const cp = lower.startsWith('#x')
+          ? parseInt(lower.slice(2), 16)
+          : parseInt(lower.slice(1), 10);
+        if (!Number.isFinite(cp) || cp <= 0 || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) {
+          return full;
+        }
+        return String.fromCodePoint(cp);
+      });
+    }
+
+    function safeHnUrl(rawHref) {
+      const decoded = decodeHnEntities(String(rawHref || '')).trim();
+      if (!decoded) return null;
+      if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(decoded) && !/^https?:\/\//i.test(decoded)) {
+        return null;
+      }
+      try {
+        const parsed = new URL(decoded, 'https://news.ycombinator.com/');
+        return (parsed.protocol === 'http:' || parsed.protocol === 'https:') ? parsed.href : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function formatHnLinkLabel(validHref, rawInnerText) {
+      const inner = String(rawInnerText || '').trim();
+      if (inner && !/^https?:\/\//i.test(inner)) return inner;
+      try {
+        const parsed = new URL(validHref);
+        const host = parsed.hostname.replace(/^www\./, '');
+        if (host.toLowerCase() === 'web.archive.org') {
+          const wbMatch = /^\/web\/\d+(?:[a-z_]+)?\/(https?:\/\/.+)$/i.exec(parsed.pathname + parsed.search);
+          if (wbMatch) {
+            const innerTarget = wbMatch[1].replace(/^https?:\/\/(www\.)?/i, '');
+            const wbLabel = `web.archive.org · ${innerTarget}`;
+            return wbLabel.length > 62 ? `${wbLabel.slice(0, 59)}…` : wbLabel;
+          }
+        }
+        if (inner && !inner.endsWith('...') && inner.length <= 60) return inner;
+        const rest = (parsed.pathname === '/' ? '' : parsed.pathname) + parsed.search + parsed.hash;
+        const label = `${host}${rest}`;
+        return label.length > 60 ? `${label.slice(0, 57)}…` : label;
+      } catch {
+        return inner || validHref;
+      }
+    }
+
+    function parseHnHtml(rawHtml) {
+      const source = String(rawHtml || '');
+      if (!source.trim()) return [];
+      const cleanSource = source.replace(/<(script|style)\b[^>]*>[\s\S]*?(?:<\/\1>|$)/gi, '');
+      const blocks = [];
+      const preRegex = /<pre>\s*<code>([\s\S]*?)(?:<\/code>\s*<\/pre>|$)/gi;
+      let cursor = 0;
+      let match;
+
+      const parseParagraphs = segment => {
+        const parts = segment.split(/<p\b[^>]*>/i);
+        for (const part of parts) {
+          const cleaned = part.replace(/<\/p>/gi, '').replace(/<br\s*\/?>/gi, '\n').trim();
+          if (!cleaned) continue;
+          const runs = [];
+          const tagRe = /<(\/?)([a-zA-Z0-9]+)\b([^>]*)>/g;
+          let pos = 0;
+          let italic = false;
+          let code = false;
+          let activeHref = null;
+          let rawLinkInner = '';
+          let m;
+
+          const flushLink = () => {
+            if (activeHref) {
+              runs.push({
+                kind: 'link',
+                href: activeHref,
+                text: formatHnLinkLabel(activeHref, rawLinkInner),
+                italic
+              });
+              activeHref = null;
+              rawLinkInner = '';
+            }
+          };
+
+          while ((m = tagRe.exec(cleaned)) !== null) {
+            if (m.index > pos) {
+              const chunk = decodeHnEntities(cleaned.slice(pos, m.index));
+              if (activeHref) rawLinkInner += chunk;
+              else if (chunk) runs.push({ kind: code ? 'code' : 'text', text: chunk, italic });
+            }
+            const closing = m[1] === '/';
+            const tag = m[2].toLowerCase();
+            const attrs = m[3] || '';
+            if (tag === 'i' || tag === 'em') {
+              italic = !closing;
+            } else if (tag === 'code') {
+              code = !closing;
+            } else if (tag === 'a') {
+              if (closing) {
+                flushLink();
+              } else {
+                flushLink();
+                const hrefMatch = /\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i.exec(attrs);
+                const rawAttr = hrefMatch ? (hrefMatch[1] ?? hrefMatch[2] ?? hrefMatch[3] ?? '') : '';
+                activeHref = safeHnUrl(rawAttr);
+                rawLinkInner = '';
+              }
+            }
+            pos = m.index + m[0].length;
+          }
+          if (pos < cleaned.length) {
+            const tail = decodeHnEntities(cleaned.slice(pos));
+            if (activeHref) rawLinkInner += tail;
+            else if (tail) runs.push({ kind: code ? 'code' : 'text', text: tail, italic });
+          }
+          flushLink();
+
+          const plainText = runs.map(r => r.text).join('');
+          const trimmedText = plainText.trim();
+          if (!trimmedText) continue;
+          // Trim leading/trailing whitespace on boundary runs so runs.join('') === text identically.
+          while (runs.length && !runs[0].text.trim()) runs.shift();
+          if (runs.length) runs[0] = { ...runs[0], text: runs[0].text.replace(/^\s+/, '') };
+          while (runs.length && !runs[runs.length - 1].text.trim()) runs.pop();
+          if (runs.length) {
+            const last = runs.length - 1;
+            runs[last] = { ...runs[last], text: runs[last].text.replace(/\s+$/, '') };
+          }
+          const exactText = runs.map(r => r.text).join('');
+          if (!exactText) continue;
+          blocks.push({
+            type: /^\s*>/.test(exactText) ? 'quote' : 'para',
+            runs,
+            text: exactText
+          });
+        }
+      };
+
+      while ((match = preRegex.exec(cleanSource)) !== null) {
+        if (match.index > cursor) parseParagraphs(cleanSource.slice(cursor, match.index));
+        const codeText = decodeHnEntities(match[1]).replace(/^\n+|\s+$/g, '');
+        if (codeText) blocks.push({ type: 'code', text: codeText });
+        cursor = match.index + match[0].length;
+      }
+      if (cursor < cleanSource.length) parseParagraphs(cleanSource.slice(cursor));
+      return blocks;
+    }
+
+    function extractArchiveMirror(story) {
+      const storyHref = safeHnUrl(story && story.url);
+      if (!storyHref || !story || !story.story_text) return null;
+      const blocks = parseHnHtml(story.story_text);
+      for (const block of blocks) {
+        for (const run of block.runs || []) {
+          if (run.kind !== 'link' || !run.href) continue;
+          try {
+            const host = new URL(run.href).hostname.replace(/^www\./, '').toLowerCase();
+            if (ARCHIVE_MIRROR_HOSTS.has(host)) return run.href;
+          } catch {
+            // Ignore malformed URLs.
+          }
+        }
+      }
+      return null;
+    }
+
+    function isSelfIdentifiedAuthor(rawHtml) {
+      const blocks = parseHnHtml(rawHtml);
+      const unquoted = blocks
+        .filter(b => b.type === 'para')
+        .map(b => b.text.replace(/(?:"[^"]*"|“[^”]*”|'[^']{4,}')/g, ' '))
+        .join('\n')
+        .trim();
+      if (!unquoted) return false;
+      const roleRe = /(?:^|[.!?\n]\s+)(?:(?:hi|hey|hello)[,!\s]+)?(?:(?:hn|everyone|folks)[,!\s]+)?(?:(?:article|post|paper|project|book|library|tool|app|study|repo)\s+)?(?:co-?)?(?:author|creator|founder|maintainer)\s+here\b/i;
+      const introRe = /^(?:hi|hey|hello)\s+(?:hn|everyone|folks)[,!.\s—-]+i(?:'m|\s+am)\s+(?:the\s+|one\s+of\s+the\s+)?(?:authors?|creators?|founders?|maintainers?)\b/i;
+      return roleRe.test(unquoted) || introRe.test(unquoted);
+    }
+
+    function normalizeMentionKey(href) {
+      try {
+        const u = new URL(href);
+        for (const key of [...u.searchParams.keys()]) {
+          if (/^utm_/i.test(key)) u.searchParams.delete(key);
+        }
+        const host = u.hostname.replace(/^www\./, '').toLowerCase();
+        const pathname = u.pathname.length > 1 ? u.pathname.replace(/\/+$/, '') : u.pathname;
+        return `${host}${pathname}${u.search}${u.hash}`;
+      } catch {
+        return href;
+      }
+    }
+
+    function findCaseInsensitiveRanges(source, rawQuery) {
+      const text = String(source || '');
+      const needle = String(rawQuery || '').trim();
+      if (!text || !needle) return [];
+
+      const textLower = text.toLowerCase();
+      const needleLower = needle.toLowerCase();
+      if (!needleLower) return [];
+
+      if (textLower.length === text.length && needleLower.length === needle.length) {
+        const ranges = [];
+        let from = 0;
+        while (from <= textLower.length - needleLower.length) {
+          const hit = textLower.indexOf(needleLower, from);
+          if (hit < 0) break;
+          ranges.push([hit, hit + needleLower.length]);
+          from = hit + needleLower.length;
+        }
+        return ranges;
+      }
+
+      // Unicode length-changing case fold fallback (e.g. 'İ' -> 'i\u0307'):
+      // map every folded code unit back to exact code-point boundaries in text.
+      const foldStartToOrig = [];
+      const foldEndToOrig = [];
+      let folded = '';
+      let origPos = 0;
+      for (const ch of text) {
+        const nextOrigPos = origPos + ch.length;
+        const f = ch.toLowerCase();
+        for (let i = 0; i < f.length; i += 1) {
+          foldStartToOrig.push(origPos);
+          foldEndToOrig.push(nextOrigPos);
+        }
+        folded += f;
+        origPos = nextOrigPos;
+      }
+      const ranges = [];
+      let from = 0;
+      while (from <= folded.length - needleLower.length) {
+        const hit = folded.indexOf(needleLower, from);
+        if (hit < 0) break;
+        const origStart = foldStartToOrig[hit];
+        const origEnd = foldEndToOrig[hit + needleLower.length - 1];
+        if (origEnd > origStart && (!ranges.length || origStart >= ranges[ranges.length - 1][1])) {
+          ranges.push([origStart, origEnd]);
+        }
+        from = hit + needleLower.length;
+      }
+      return ranges;
+    }
+
+    function pickReplyLookupRootIds(algItem, fbStory, nowSeconds) {
+      const rootChildren = Array.isArray(algItem && algItem.children) ? algItem.children : [];
+      if (!rootChildren.length) return [];
+
+      const hasLiveDescendant = rootNode => {
+        const stack = [...(Array.isArray(rootNode.children) ? rootNode.children : [])];
+        let steps = 0;
+        while (stack.length > 0 && steps < PREVIEW_MAX_NODES) {
+          steps += 1;
+          const cur = stack.pop();
+          if (!cur || !Number.isInteger(Number(cur.id)) || Number(cur.id) <= 0) continue;
+          if (parseHnHtml(cur.text || '').length > 0) return true;
+          for (const ch of (Array.isArray(cur.children) ? cur.children : [])) {
+            stack.push(ch);
+          }
+        }
+        return false;
+      };
+
+      const liveRoots = [];
+      for (const rc of rootChildren) {
+        const id = Number(rc && rc.id);
+        if (!Number.isInteger(id) || id <= 0) continue;
+        if (!parseHnHtml(rc.text || '').length) continue;
+        let directLive = 0;
+        for (const ch of (Array.isArray(rc.children) ? rc.children : [])) {
+          if (ch && Number.isInteger(Number(ch.id)) && Number(ch.id) > 0 && parseHnHtml(ch.text || '').length > 0) {
+            directLive += 1;
+            if (directLive >= 2) break;
+          }
+        }
+        liveRoots.push({
+          id,
+          createdAt: Number(rc.created_at_i) || 0,
+          hasMultiDirectReplies: directLive >= 2,
+          hasLiveReply: directLive >= 1 || hasLiveDescendant(rc)
+        });
+      }
+      liveRoots.sort((a, b) => (a.createdAt - b.createdAt) || (a.id - b.id));
+      const rootById = new Map();
+      liveRoots.forEach((r, idx) => {
+        r.chronoRank = idx + 1;
+        rootById.set(r.id, r);
+      });
+
+      const rawFbKids = Array.isArray(fbStory && fbStory.kids)
+        ? fbStory.kids.map(Number).filter(id => Number.isInteger(id) && id > 0)
+        : null;
+
+      let ordered = liveRoots;
+      if (rawFbKids && rawFbKids.length > 0) {
+        const matched = [];
+        const seen = new Set();
+        for (const id of rawFbKids) {
+          if (seen.has(id)) continue;
+          seen.add(id);
+          const r = rootById.get(id);
+          if (!r) continue;
+          const ageSec = Math.max(0, nowSeconds - (r.createdAt || nowSeconds));
+          const freshBoost = liveRoots.length >= 12
+            && ageSec < 1800
+            && !r.hasLiveReply
+            && r.chronoRank > Math.max(4, liveRoots.length * 0.75);
+          matched.push({ ...r, freshBoost });
+        }
+        if (matched.length > 0) {
+          const inMatched = new Set(matched.map(r => r.id));
+          ordered = [
+            ...matched.filter(r => !r.freshBoost),
+            ...matched.filter(r => r.freshBoost),
+            ...liveRoots.filter(r => !inMatched.has(r.id))
+          ];
+        }
+      }
+
+      return ordered
+        .slice(0, PREVIEW_ROOT_LIMIT)
+        .filter(r => r.hasMultiDirectReplies)
+        .map(r => r.id);
+    }
+
+    function buildSearchMatchSnippet(entry, rawQuery) {
+      const needle = String(rawQuery || '').trim();
+      const blocks = Array.isArray(entry && entry.blocks) ? entry.blocks : [];
+      const authorRanges = entry && entry.author ? findCaseInsensitiveRanges(entry.author, needle) : [];
+
+      let matchedBlockIdx = -1;
+      let firstBlockRanges = [];
+      for (let i = 0; i < blocks.length; i += 1) {
+        const r = findCaseInsensitiveRanges(blocks[i].text, needle);
+        if (r.length > 0) {
+          matchedBlockIdx = i;
+          firstBlockRanges = r;
+          break;
+        }
+      }
+
+      let matchedHref = null;
+      for (const href of (entry && entry.hrefs) || []) {
+        if (findCaseInsensitiveRanges(href, needle).length > 0) {
+          // Expose destination explicitly when abbreviated visible text did not already match it.
+          if (matchedBlockIdx < 0) {
+            matchedHref = href;
+            break;
+          }
+          const visibleMatchedSameUrl = blocks.some(b =>
+            (b.runs || []).some(run => run.kind === 'link' && run.href === href && findCaseInsensitiveRanges(run.text, needle).length > 0)
+          );
+          if (!visibleMatchedSameUrl) {
+            matchedHref = href;
+            break;
+          }
+        }
+      }
+
+      if (authorRanges.length === 0 && matchedBlockIdx < 0 && !matchedHref) {
+        return null;
+      }
+
+      const totalChars = blocks.reduce((sum, b) => sum + b.text.length, 0);
+      const hasTallCode = blocks.some(b => b.type === 'code' && b.text.split('\n').length > 8);
+      if (blocks.length <= 2 && totalChars <= 440 && !hasTallCode) {
+        return {
+          authorMatched: authorRanges.length > 0,
+          matchedHref,
+          needsExpand: false,
+          excerptBlocks: blocks
+        };
+      }
+
+      const focusIdx = matchedBlockIdx >= 0 ? matchedBlockIdx : 0;
+      const focusBlock = blocks[focusIdx];
+      if (!focusBlock) {
+        return {
+          authorMatched: authorRanges.length > 0,
+          matchedHref,
+          needsExpand: false,
+          excerptBlocks: []
+        };
+      }
+
+      if (focusBlock.text.length <= 380 && (focusBlock.type !== 'code' || focusBlock.text.split('\n').length <= 8)) {
+        return {
+          authorMatched: authorRanges.length > 0,
+          matchedHref,
+          needsExpand: true,
+          excerptBlocks: [focusBlock]
+        };
+      }
+
+      const text = focusBlock.text;
+      const anchor = firstBlockRanges.length > 0 ? firstBlockRanges[0] : [0, Math.min(text.length, needle.length)];
+
+      if (focusBlock.type === 'code') {
+        const lines = text.split('\n');
+        let lineIdx = 0;
+        let charAcc = 0;
+        for (let i = 0; i < lines.length; i += 1) {
+          const lineEnd = charAcc + lines[i].length;
+          if (anchor[0] <= lineEnd) {
+            lineIdx = i;
+            break;
+          }
+          charAcc = lineEnd + 1;
+        }
+        const maxCodeLines = 8;
+        let startLine = Math.max(0, lineIdx - 3);
+        let endLine = Math.min(lines.length, startLine + maxCodeLines);
+        if (endLine === lines.length) startLine = Math.max(0, endLine - maxCodeLines);
+        let codeSlice = lines.slice(startLine, endLine).join('\n');
+        let charClipped = false;
+        if (codeSlice.length > 420) {
+          const localAnchor = firstBlockRanges.length > 0 ? findCaseInsensitiveRanges(codeSlice, needle)[0] || [0, 0] : [0, 0];
+          const cStart = Math.max(0, localAnchor[0] - 160);
+          const cEnd = Math.min(codeSlice.length, cStart + 380);
+          if (cStart > 0 || cEnd < codeSlice.length) charClipped = true;
+          codeSlice = `${cStart > 0 ? '…' : ''}${codeSlice.slice(cStart, cEnd)}${cEnd < codeSlice.length ? '…' : ''}`;
+        }
+        const omittedBefore = startLine > 0;
+        const omittedAfter = endLine < lines.length;
+        const formattedSlice = `${omittedBefore ? '…\n' : ''}${codeSlice}${omittedAfter ? '\n…' : ''}`;
+        const codeTruncated = blocks.length > 1 || omittedBefore || omittedAfter || charClipped;
+        return {
+          authorMatched: authorRanges.length > 0,
+          matchedHref,
+          needsExpand: codeTruncated,
+          excerptBlocks: [{ type: 'code', text: codeTruncated ? formattedSlice : text }]
+        };
+      }
+
+      const matchMid = Math.floor((anchor[0] + anchor[1]) / 2);
+      const halfWindow = Math.max(150, Math.ceil((anchor[1] - anchor[0]) / 2) + 90);
+      let winStart = Math.max(0, matchMid - halfWindow);
+      let winEnd = Math.min(text.length, winStart + halfWindow * 2);
+      if (winEnd === text.length) winStart = Math.max(0, winEnd - halfWindow * 2);
+
+      if (winStart > 0) {
+        const sp = text.indexOf(' ', winStart);
+        if (sp > 0 && sp < anchor[0] && (sp - winStart) < 28) winStart = sp + 1;
+      }
+      if (winEnd < text.length) {
+        const sp = text.lastIndexOf(' ', winEnd);
+        if (sp > anchor[1] && (winEnd - sp) < 28) winEnd = sp;
+      }
+      // Avoid splitting UTF-16 surrogate pairs at window edges.
+      if (winStart > 0) {
+        const c0 = text.charCodeAt(winStart);
+        if (c0 >= 0xDC00 && c0 <= 0xDFFF) winStart -= 1;
+      }
+      if (winEnd < text.length && winEnd > 0) {
+        const c1 = text.charCodeAt(winEnd - 1);
+        if (c1 >= 0xD800 && c1 <= 0xDBFF) winEnd += 1;
+      }
+
+      const slicedRuns = [];
+      if (winStart > 0) slicedRuns.push({ kind: 'text', text: '…', italic: false });
+      let cursor = 0;
+      for (const run of focusBlock.runs || []) {
+        const nextCursor = cursor + run.text.length;
+        const s = Math.max(winStart, cursor);
+        const e = Math.min(winEnd, nextCursor);
+        if (e > s) {
+          slicedRuns.push({ ...run, text: run.text.slice(s - cursor, e - cursor) });
+        }
+        cursor = nextCursor;
+      }
+      if (winEnd < text.length) slicedRuns.push({ kind: 'text', text: '…', italic: false });
+      const exactSlice = slicedRuns.map(r => r.text).join('');
+      const proseTruncated = blocks.length > 1 || winStart > 0 || winEnd < text.length;
+
+      return {
+        authorMatched: authorRanges.length > 0,
+        matchedHref,
+        needsExpand: proseTruncated,
+        excerptBlocks: [{
+          type: focusBlock.type,
+          runs: slicedRuns,
+          text: exactSlice
+        }]
+      };
+    }
+
+    function searchLoadedComments(searchEntries, rawQuery) {
+      const needle = String(rawQuery || '').trim();
+      if (!needle) return [];
+      const results = [];
+      for (const entry of searchEntries || []) {
+        const snippet = buildSearchMatchSnippet(entry, needle);
+        if (snippet) {
+          results.push({ entry, snippet });
+        }
+      }
+      return results;
+    }
+
+    function clampPreviewBlocks(blocks) {
+      const list = Array.isArray(blocks) ? blocks : [];
+      if (!list.length) return { clamped: false, previewBlocks: [], fullBlocks: [] };
+      const totalChars = list.reduce((sum, b) => sum + String(b.text || '').length, 0);
+      const previewBlocks = [];
+      let usedChars = 0;
+      let clamped = false;
+      let codeTruncated = false;
+
+      for (let idx = 0; idx < list.length; idx += 1) {
+        if (previewBlocks.length >= PREVIEW_CLAMP_BLOCKS || usedChars >= PREVIEW_CLAMP_CHARS) {
+          clamped = true;
+          break;
+        }
+        const block = list[idx];
+        const remaining = PREVIEW_CLAMP_CHARS - usedChars;
+        if (block.type === 'code') {
+          const lines = String(block.text || '').split('\n');
+          if (lines.length > PREVIEW_CLAMP_CODE_LINES || block.text.length > remaining + 120) {
+            const cutText = lines.slice(0, PREVIEW_CLAMP_CODE_LINES).join('\n').slice(0, Math.max(160, remaining));
+            previewBlocks.push({ type: 'code', text: `${cutText}…` });
+            usedChars += cutText.length;
+            clamped = true;
+            codeTruncated = true;
+            break;
+          }
+          previewBlocks.push(block);
+          usedChars += block.text.length;
+        } else if (block.text.length > remaining && (previewBlocks.length > 0 || block.text.length > PREVIEW_CLAMP_CHARS)) {
+          const budget = previewBlocks.length === 0 ? PREVIEW_CLAMP_CHARS : Math.max(120, remaining);
+          const shortRuns = [];
+          let runBudget = budget;
+          for (const run of block.runs || []) {
+            if (runBudget <= 0) break;
+            if (run.text.length <= runBudget) {
+              shortRuns.push(run);
+              runBudget -= run.text.length;
+            } else {
+              let cut = run.text.slice(0, runBudget);
+              const lastSpace = cut.lastIndexOf(' ');
+              if (lastSpace > Math.floor(runBudget * 0.6)) cut = cut.slice(0, lastSpace);
+              shortRuns.push({ ...run, text: `${cut.trimEnd()}…` });
+              runBudget = 0;
+            }
+          }
+          const shortText = shortRuns.map(r => r.text).join('').trim();
+          if (shortText) {
+            previewBlocks.push({ type: block.type, runs: shortRuns, text: shortText });
+            usedChars += shortText.length;
+          }
+          clamped = true;
+          break;
+        } else {
+          previewBlocks.push(block);
+          usedChars += block.text.length;
+        }
+      }
+
+      if (!clamped && previewBlocks.length < list.length) clamped = true;
+      if (clamped && !codeTruncated && (totalChars - usedChars) < 90) {
+        return { clamped: false, previewBlocks: list, fullBlocks: list };
+      }
+      return { clamped, previewBlocks, fullBlocks: list };
+    }
+
+    function buildThreadPreview(algItem, fbStory, fbRepliesByRoot, storyFallback, nowSeconds, knownStoriesById) {
+      const storyId = Number((algItem && algItem.id) ?? (storyFallback && storyFallback.objectID) ?? 0);
+      const storyAuthor = String((algItem && algItem.author) || (storyFallback && storyFallback.author) || '');
+      const storyUrl = safeHnUrl((algItem && algItem.url) || (storyFallback && storyFallback.url));
+      const storyMentionKey = storyUrl ? normalizeMentionKey(storyUrl) : null;
+      const submissionBlocks = parseHnHtml((algItem && algItem.text) || (storyFallback && storyFallback.story_text) || '');
+
+      const rootChildren = Array.isArray(algItem && algItem.children) ? algItem.children : [];
+      const participants = new Set();
+      const nodeById = new Map();
+      const parentIdById = new Map();
+      const blocksById = new Map();
+      const visitedChildrenById = new Map([[storyId, []]]);
+      const liveDirectRepliesById = new Map();
+      const liveSubtreeCountById = new Map();
+      const allVisitedIds = [];
+      let loadedCommentCount = 0;
+      let truncatedTree = false;
+
+      const queue = [];
+      for (const rc of rootChildren) {
+        if (rc && Number.isInteger(Number(rc.id)) && Number(rc.id) > 0) {
+          queue.push({ node: rc, parentId: storyId, depth: 1 });
+        }
+      }
+
+      let head = 0;
+      while (head < queue.length) {
+        if (head >= PREVIEW_MAX_NODES) {
+          truncatedTree = true;
+          break;
+        }
+        const { node, parentId, depth } = queue[head++];
+        const id = Number(node.id);
+        if (!Number.isInteger(id) || id <= 0 || nodeById.has(id)) continue;
+
+        const blocks = parseHnHtml(node.text || '');
+        const isLive = blocks.length > 0;
+        const charLen = blocks.reduce((sum, b) => sum + b.text.length, 0);
+        nodeById.set(id, {
+          id,
+          author: node.author ? String(node.author) : null,
+          createdAt: Number(node.created_at_i) || 0,
+          rawText: node.text || '',
+          isLive,
+          charLen,
+          depth
+        });
+        parentIdById.set(id, parentId);
+        blocksById.set(id, blocks);
+        visitedChildrenById.set(id, []);
+        if (visitedChildrenById.has(parentId)) {
+          visitedChildrenById.get(parentId).push(id);
+        }
+        liveDirectRepliesById.set(id, []);
+        liveSubtreeCountById.set(id, 0);
+        allVisitedIds.push(id);
+
+        if (isLive) {
+          loadedCommentCount += 1;
+          if (node.author) participants.add(String(node.author));
+          if (parentId !== storyId && liveDirectRepliesById.has(parentId)) {
+            liveDirectRepliesById.get(parentId).push(id);
+          }
+        }
+
+        const kids = Array.isArray(node.children) ? node.children : [];
+        for (const ch of kids) {
+          if (ch && Number.isInteger(Number(ch.id)) && Number(ch.id) > 0) {
+            if (queue.length < PREVIEW_MAX_NODES + 500) {
+              queue.push({ node: ch, parentId: id, depth: depth + 1 });
+            } else {
+              truncatedTree = true;
+            }
+          }
+        }
+      }
+
+      for (let idx = allVisitedIds.length - 1; idx >= 0; idx -= 1) {
+        const id = allVisitedIds[idx];
+        const pId = parentIdById.get(id);
+        if (pId && pId !== storyId && liveSubtreeCountById.has(pId)) {
+          const own = nodeById.get(id).isLive ? 1 : 0;
+          liveSubtreeCountById.set(pId, liveSubtreeCountById.get(pId) + own + liveSubtreeCountById.get(id));
+        }
+      }
+
+      const liveRoots = [];
+      for (const rc of rootChildren) {
+        const id = Number(rc && rc.id);
+        const meta = nodeById.get(id);
+        if (meta && meta.isLive) liveRoots.push(meta);
+      }
+      liveRoots.sort((a, b) => (a.createdAt - b.createdAt) || (a.id - b.id));
+      const liveRootById = new Map();
+      liveRoots.forEach((root, idx) => {
+        root.chronoRank = idx + 1;
+        liveRootById.set(root.id, root);
+      });
+
+      const rawFbKids = Array.isArray(fbStory && fbStory.kids)
+        ? fbStory.kids.map(Number).filter(id => Number.isInteger(id) && id > 0)
+        : null;
+
+      let orderingMode = 'arrival';
+      let orderedRoots = [...liveRoots];
+      const unresolvedRootIds = [];
+
+      if (rawFbKids && rawFbKids.length > 0) {
+        const matched = [];
+        const seenFb = new Set();
+        let unresolvedSoFar = 0;
+        for (const kidId of rawFbKids) {
+          if (seenFb.has(kidId)) continue;
+          seenFb.add(kidId);
+          const rootMeta = liveRootById.get(kidId);
+          if (rootMeta) {
+            const liveFbRank = matched.length + 1;
+            const descCount = liveSubtreeCountById.get(kidId) || 0;
+            const ageSec = Math.max(0, nowSeconds - (rootMeta.createdAt || nowSeconds));
+            const worstPossibleFbRank = liveFbRank + unresolvedSoFar;
+            const eligibleLateArrival = !truncatedTree
+              && liveRoots.length >= 16
+              && liveFbRank <= 5
+              && worstPossibleFbRank <= 8
+              && (ageSec >= 1800 || descCount >= 1)
+              && (rootMeta.chronoRank / liveRoots.length) >= 0.5
+              && (rootMeta.chronoRank - worstPossibleFbRank) >= 10;
+
+            const isTemporaryFreshBoost = liveRoots.length >= 12
+              && ageSec < 1800
+              && descCount === 0
+              && rootMeta.chronoRank > Math.max(4, liveRoots.length * 0.75);
+
+            matched.push({
+              ...rootMeta,
+              liveFbRank,
+              unresolvedAhead: unresolvedSoFar,
+              lateArrival: eligibleLateArrival,
+              isTemporaryFreshBoost
+            });
+          } else {
+            unresolvedSoFar += 1;
+            unresolvedRootIds.push(kidId);
+          }
+        }
+
+        if (matched.length > 0) {
+          orderingMode = 'hn_ranked';
+          const established = matched.filter(r => !r.isTemporaryFreshBoost);
+          const freshBoosted = matched.filter(r => r.isTemporaryFreshBoost);
+          const inMatched = new Set(matched.map(r => r.id));
+          const algOnlyTail = liveRoots.filter(r => !inMatched.has(r.id));
+          orderedRoots = [...established, ...freshBoosted, ...algOnlyTail];
+        } else if (liveRoots.length > 0) {
+          orderingMode = 'arrival_syncing';
+        }
+      }
+
+      const explicitClaimIds = new Set();
+      const selfIdentifiedAuthors = new Set();
+      for (const id of allVisitedIds) {
+        const m = nodeById.get(id);
+        if (!m || !m.isLive || !m.author || m.author === storyAuthor) {
+          if (m) m.rawText = '';
+          continue;
+        }
+        if (isSelfIdentifiedAuthor(m.rawText)) {
+          explicitClaimIds.add(id);
+          selfIdentifiedAuthors.add(m.author);
+        }
+        m.rawText = '';
+      }
+
+      const buildParentContext = id => {
+        const m = nodeById.get(id);
+        if (!m || m.depth <= 1) return null;
+        const pId = parentIdById.get(id);
+        const pMeta = nodeById.get(pId);
+        if (pMeta && pMeta.isLive) {
+          const pBlocks = blocksById.get(pId) || [];
+          const nonQuote = pBlocks.filter(b => b.type === 'para').map(b => b.text).join(' ').replace(/\s+/g, ' ').trim();
+          const fallbackPlain = pBlocks.map(b => b.text.replace(/^\s*>\s?/, '')).join(' ').replace(/\s+/g, ' ').trim();
+          const pPlain = nonQuote || fallbackPlain;
+          return {
+            available: true,
+            id: pId,
+            author: pMeta.author || 'unknown',
+            excerpt: pPlain.length > 160 ? `${pPlain.slice(0, 157)}…` : pPlain
+          };
+        }
+        return { available: false, id: pId || null };
+      };
+
+      const roleForAuthor = authorName => {
+        if (!authorName) return null;
+        if (storyAuthor && authorName === storyAuthor) return 'Submitter';
+        if (selfIdentifiedAuthors.has(authorName)) return 'Self-identified author';
+        return null;
+      };
+
+      const buildRootReplies = rootId => {
+        const directIds = (liveDirectRepliesById.get(rootId) || [])
+          .slice()
+          .sort((a, b) => (nodeById.get(a).createdAt - nodeById.get(b).createdAt) || (a - b));
+        if (directIds.length === 0) return { topReply: null, extraReplies: [] };
+        const directSet = new Set(directIds);
+        const fbReplyKids = fbRepliesByRoot && Array.isArray(fbRepliesByRoot[String(rootId)])
+          ? fbRepliesByRoot[String(rootId)].map(Number).filter(id => Number.isInteger(id) && id > 0)
+          : null;
+
+        let orderedIds = directIds;
+        let firstIsExactTop = false;
+        if (fbReplyKids && fbReplyKids.length > 0) {
+          const matchedFb = [];
+          const seenReply = new Set();
+          for (const id of fbReplyKids) {
+            if (!seenReply.has(id) && directSet.has(id)) {
+              seenReply.add(id);
+              matchedFb.push(id);
+            }
+          }
+          if (matchedFb.length > 0) {
+            firstIsExactTop = directSet.has(fbReplyKids[0]);
+            const tail = directIds.filter(id => !seenReply.has(id));
+            orderedIds = [...matchedFb, ...tail];
+          }
+        }
+
+        const decorateReply = (id, idx) => {
+          const m = nodeById.get(id);
+          let replyLabel = 'Reply';
+          if (idx === 0) {
+            if (fbReplyKids && fbReplyKids.length > 0) {
+              replyLabel = firstIsExactTop ? 'Top-ranked reply' : 'Reply';
+            } else {
+              replyLabel = directIds.length === 1 ? 'Direct reply' : 'Earliest reply';
+            }
+          }
+          return {
+            ...m,
+            role: roleForAuthor(m.author),
+            blocks: blocksById.get(m.id),
+            replyLabel
+          };
+        };
+
+        return {
+          topReply: decorateReply(orderedIds[0], 0),
+          extraReplies: orderedIds.slice(1, 3).map((id, i) => decorateReply(id, i + 1))
+        };
+      };
+
+      const decorateRoot = root => {
+        const { topReply, extraReplies } = buildRootReplies(root.id);
+        return {
+          ...root,
+          role: roleForAuthor(root.author),
+          blocks: blocksById.get(root.id),
+          directReplyCount: (liveDirectRepliesById.get(root.id) || []).length,
+          replyCount: liveSubtreeCountById.get(root.id) || 0,
+          topReply,
+          extraReplies
+        };
+      };
+
+      const featuredRoots = orderedRoots.slice(0, PREVIEW_ROOT_LIMIT).map(decorateRoot);
+      const extraRoots = orderedRoots
+        .slice(PREVIEW_ROOT_LIMIT, PREVIEW_ROOT_LIMIT + PREVIEW_EXTRA_ROOT_LIMIT)
+        .map(decorateRoot);
+
+      const shownCommentIds = new Set();
+      for (const root of featuredRoots) {
+        shownCommentIds.add(root.id);
+        if (root.topReply) shownCommentIds.add(root.topReply.id);
+      }
+
+      const makerCandidates = [];
+      for (const id of allVisitedIds) {
+        if (shownCommentIds.has(id)) continue;
+        const m = nodeById.get(id);
+        if (!m || !m.isLive || !m.author) continue;
+        const role = roleForAuthor(m.author);
+        if (!role) continue;
+
+        const parentContext = buildParentContext(id);
+
+        makerCandidates.push({
+          ...m,
+          role,
+          hasExplicitClaim: explicitClaimIds.has(id),
+          isSubstantive: m.charLen >= 45,
+          blocks: blocksById.get(id),
+          parentContext
+        });
+      }
+      makerCandidates.sort((a, b) => {
+        if (a.role !== b.role) return a.role === 'Self-identified author' ? -1 : 1;
+        if (a.hasExplicitClaim !== b.hasExplicitClaim) return a.hasExplicitClaim ? -1 : 1;
+        if (a.isSubstantive !== b.isSubstantive) return a.isSubstantive ? -1 : 1;
+        if ((a.depth === 1) !== (b.depth === 1)) return a.depth === 1 ? -1 : 1;
+        return (a.createdAt - b.createdAt) || (a.id - b.id);
+      });
+      const makerExchanges = makerCandidates.slice(0, PREVIEW_MAKER_LIMIT);
+
+      const cleanLinkContext = (blocks, blockIndex) => {
+        const proseFromBlock = block => {
+          if (!block) return '';
+          const nonLinkText = Array.isArray(block.runs)
+            ? block.runs.filter(r => r.kind !== 'link').map(r => r.text).join(' ')
+            : '';
+          return String(nonLinkText || '')
+            .replace(/https?:\/\/\S+/gi, '')
+            .replace(/[a-z0-9.-]+\.[a-z]{2,}\/\S+/gi, '')
+            .replace(/^[\s—–:()[\],.-]+|[\s—–:()[\],.-]+$/g, '')
+            .replace(/\s+/g, ' ')
+            .trim();
+        };
+        const own = proseFromBlock(blocks[blockIndex]);
+        if (own.length >= 14) return own.length > 135 ? `${own.slice(0, 132)}…` : own;
+        for (let i = blockIndex - 1; i >= 0; i -= 1) {
+          if (blocks[i].type === 'para') {
+            const prev = proseFromBlock(blocks[i]);
+            if (prev.length >= 14) return prev.length > 135 ? `${prev.slice(0, 132)}…` : prev;
+          }
+        }
+        for (let i = blockIndex + 1; i < blocks.length; i += 1) {
+          if (blocks[i].type === 'para') {
+            const next = proseFromBlock(blocks[i]);
+            if (next.length >= 14) return next.length > 135 ? `${next.slice(0, 132)}…` : next;
+          }
+        }
+        return '';
+      };
+
+      const linkMap = new Map();
+      for (const id of allVisitedIds) {
+        const m = nodeById.get(id);
+        if (!m || !m.isLive) continue;
+        const blocks = blocksById.get(id);
+        for (let bIdx = 0; bIdx < blocks.length; bIdx += 1) {
+          const b = blocks[bIdx];
+          for (const run of b.runs || []) {
+            if (run.kind !== 'link' || !run.href) continue;
+            let parsed;
+            try {
+              parsed = new URL(run.href);
+            } catch {
+              continue;
+            }
+            const host = parsed.hostname.replace(/^www\./, '').toLowerCase();
+            if (host === 'news.ycombinator.com' && /^\/(user|newsguidelines|lists|security|legal)/i.test(parsed.pathname)) {
+              continue;
+            }
+            const key = normalizeMentionKey(run.href);
+            if (storyMentionKey && key === storyMentionKey) continue;
+            let resolvedLabel = formatHnLinkLabel(run.href, '');
+            if (host === 'news.ycombinator.com' && parsed.pathname === '/item') {
+              const targetId = Number(parsed.searchParams.get('id'));
+              if (targetId === storyId) continue;
+              const inThreadNode = nodeById.get(targetId);
+              if (inThreadNode && inThreadNode.isLive) {
+                resolvedLabel = `Comment in this thread by ${inThreadNode.author || 'unknown'}`;
+              } else if (knownStoriesById && typeof knownStoriesById.get === 'function') {
+                const knownStory = knownStoriesById.get(String(targetId));
+                if (knownStory && knownStory.title) {
+                  const tShort = knownStory.title.length > 48 ? `${knownStory.title.slice(0, 45)}…` : knownStory.title;
+                  resolvedLabel = `HN · ${tShort} (${Number(knownStory.points || 0)}p · ${Number(knownStory.num_comments || 0)}c)`;
+                }
+              }
+            }
+            if (!linkMap.has(key)) {
+              linkMap.set(key, {
+                href: run.href,
+                label: resolvedLabel,
+                authors: new Set(),
+                firstCommentId: id,
+                firstAuthor: m.author || 'unknown',
+                excerpt: cleanLinkContext(blocks, bIdx)
+              });
+            } else if (!linkMap.get(key).excerpt) {
+              const nextExcerpt = cleanLinkContext(blocks, bIdx);
+              if (nextExcerpt) linkMap.get(key).excerpt = nextExcerpt;
+            }
+            if (m.author) linkMap.get(key).authors.add(m.author);
+          }
+        }
+      }
+      const linksMentioned = [...linkMap.values()]
+        .sort((a, b) => (b.authors.size - a.authors.size) || (a.firstCommentId - b.firstCommentId))
+        .slice(0, PREVIEW_LINKS_LIMIT)
+        .map(item => ({
+          href: item.href,
+          label: item.label,
+          mentionCount: Math.max(1, item.authors.size),
+          commentId: item.firstCommentId,
+          author: item.firstAuthor,
+          excerpt: item.excerpt
+        }));
+
+      const searchEntries = [];
+      if (loadedCommentCount >= PREVIEW_SEARCH_MIN_COMMENTS) {
+        const orderedRootMap = new Map(orderedRoots.map(r => [r.id, r]));
+        const branchRootIds = [...orderedRoots.map(r => r.id)];
+        const inBranchRoots = new Set(branchRootIds);
+        for (const rootId of (visitedChildrenById.get(storyId) || [])) {
+          if (!inBranchRoots.has(rootId)) {
+            inBranchRoots.add(rootId);
+            branchRootIds.push(rootId);
+          }
+        }
+
+        const makeSearchEntry = id => {
+          const m = nodeById.get(id);
+          const blocks = blocksById.get(id) || [];
+          const rootDecor = orderedRootMap.get(id);
+          const hrefSet = new Set();
+          for (const b of blocks) {
+            for (const run of b.runs || []) {
+              if (run.kind === 'link' && run.href) hrefSet.add(run.href);
+            }
+          }
+          return {
+            id,
+            author: m.author,
+            createdAt: m.createdAt,
+            depth: m.depth,
+            role: roleForAuthor(m.author),
+            lateArrival: Boolean(rootDecor && rootDecor.lateArrival),
+            liveFbRank: rootDecor ? (rootDecor.liveFbRank || null) : null,
+            chronoRank: rootDecor ? (rootDecor.chronoRank || null) : null,
+            replyCount: liveSubtreeCountById.get(id) || 0,
+            blocks,
+            hrefs: [...hrefSet],
+            parentContext: buildParentContext(id)
+          };
+        };
+
+        for (const branchRootId of branchRootIds) {
+          const rootMeta = nodeById.get(branchRootId);
+          if (rootMeta && rootMeta.isLive) {
+            searchEntries.push(makeSearchEntry(branchRootId));
+          }
+          // Collect all live descendants beneath this branch root (even if branch root itself was unavailable/deleted).
+          const stack = [...(visitedChildrenById.get(branchRootId) || [])];
+          const branchDescIds = [];
+          while (stack.length > 0) {
+            const curId = stack.pop();
+            const curMeta = nodeById.get(curId);
+            if (curMeta && curMeta.isLive) branchDescIds.push(curId);
+            const kids = visitedChildrenById.get(curId) || [];
+            for (const kidId of kids) stack.push(kidId);
+          }
+          branchDescIds.sort((a, b) => (nodeById.get(a).createdAt - nodeById.get(b).createdAt) || (a - b));
+          for (const descId of branchDescIds) {
+            searchEntries.push(makeSearchEntry(descId));
+          }
+        }
+      }
+
+      return {
+        storyId,
+        submissionBlocks,
+        orderingMode,
+        loadedCommentCount,
+        participantCount: participants.size,
+        totalLiveRoots: liveRoots.length,
+        unresolvedRootCount: unresolvedRootIds.length,
+        truncatedTree,
+        featuredRoots,
+        extraRoots,
+        makerExchanges,
+        linksMentioned,
+        searchEntries
+      };
+    }
+
+    function appendTextWithRanges(target, text, ranges, sliceStart = 0) {
+      const str = String(text || '');
+      if (!str) return;
+      if (!ranges || !ranges.length) {
+        target.append(document.createTextNode(str));
+        return;
+      }
+      const sliceEnd = sliceStart + str.length;
+      let cursor = 0;
+      for (const [rStart, rEnd] of ranges) {
+        if (rEnd <= sliceStart) continue;
+        if (rStart >= sliceEnd) break;
+        const localStart = Math.max(0, rStart - sliceStart);
+        const localEnd = Math.min(str.length, rEnd - sliceStart);
+        if (localEnd <= localStart) continue;
+        if (localStart > cursor) {
+          target.append(document.createTextNode(str.slice(cursor, localStart)));
+        }
+        const mark = document.createElement('mark');
+        mark.className = 'preview-mark';
+        mark.textContent = str.slice(localStart, localEnd);
+        target.append(mark);
+        cursor = localEnd;
+      }
+      if (cursor < str.length) {
+        target.append(document.createTextNode(str.slice(cursor)));
+      }
+    }
+
+    function renderPreviewRuns(container, runs, highlightQuery = '') {
+      const list = runs || [];
+      const fullText = highlightQuery ? list.map(r => r.text).join('') : '';
+      const ranges = highlightQuery ? findCaseInsensitiveRanges(fullText, highlightQuery) : [];
+      let offset = 0;
+
+      for (const run of list) {
+        let node;
+        if (run.kind === 'link' && run.href) {
+          node = document.createElement('a');
+          node.href = run.href;
+          node.target = '_blank';
+          node.rel = 'noopener noreferrer';
+          node.title = run.href;
+          appendTextWithRanges(node, run.text, ranges, offset);
+        } else if (run.kind === 'code') {
+          node = document.createElement('code');
+          node.className = 'preview-inline-code';
+          appendTextWithRanges(node, run.text, ranges, offset);
+        } else if (ranges.length) {
+          node = document.createDocumentFragment();
+          appendTextWithRanges(node, run.text, ranges, offset);
+        } else {
+          node = document.createTextNode(run.text);
+        }
+        offset += run.text.length;
+
+        if (run.italic) {
+          const em = document.createElement('em');
+          em.append(node);
+          container.append(em);
+        } else {
+          container.append(node);
+        }
+      }
+    }
+
+    function renderPreviewBlockList(blocks, highlightQuery = '') {
+      const prose = document.createElement('div');
+      prose.className = 'preview-prose';
+      for (const block of blocks || []) {
+        if (block.type === 'code') {
+          const pre = document.createElement('pre');
+          pre.className = 'preview-code';
+          const code = document.createElement('code');
+          const ranges = highlightQuery ? findCaseInsensitiveRanges(block.text, highlightQuery) : [];
+          appendTextWithRanges(code, block.text, ranges, 0);
+          pre.append(code);
+          prose.append(pre);
+        } else if (block.type === 'quote') {
+          const quote = document.createElement('blockquote');
+          quote.className = 'preview-quote';
+          const cleanRuns = (block.runs || []).map((run, idx) => (
+            idx === 0 ? { ...run, text: run.text.replace(/^\s*>\s?/, '') } : run
+          ));
+          renderPreviewRuns(quote, cleanRuns, highlightQuery);
+          prose.append(quote);
+        } else {
+          const p = document.createElement('p');
+          renderPreviewRuns(p, block.runs, highlightQuery);
+          prose.append(p);
+        }
+      }
+      return prose;
+    }
+
+    function createClampedProse(blocks) {
+      const wrapper = document.createElement('div');
+      const { clamped, previewBlocks, fullBlocks } = clampPreviewBlocks(blocks);
+      if (!clamped) {
+        wrapper.append(renderPreviewBlockList(fullBlocks));
+        return wrapper;
+      }
+      const shortView = renderPreviewBlockList(previewBlocks);
+      const fullView = renderPreviewBlockList(fullBlocks);
+      fullView.hidden = true;
+
+      const toggle = document.createElement('button');
+      toggle.className = 'preview-more-text';
+      toggle.type = 'button';
+      toggle.textContent = 'Read full comment';
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') !== 'true';
+        shortView.hidden = expanded;
+        fullView.hidden = !expanded;
+        toggle.setAttribute('aria-expanded', String(expanded));
+        toggle.textContent = expanded ? 'Show less' : 'Read full comment';
+      });
+      wrapper.append(shortView, fullView, toggle);
+      return wrapper;
+    }
+
+    function createPreviewCommentNode(comment, totalLiveRoots) {
+      const box = document.createElement('div');
+      box.className = 'preview-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'preview-meta';
+      if (comment.role) {
+        const roleTag = document.createElement('span');
+        roleTag.className = 'preview-tag maker-tag';
+        roleTag.textContent = comment.role;
+        meta.append(roleTag);
+      } else if (comment.lateArrival && comment.liveFbRank) {
+        const lateTag = document.createElement('span');
+        lateTag.className = 'preview-tag accent-tag';
+        lateTag.textContent = `Late arrival · HN #${comment.liveFbRank}`;
+        lateTag.title = `Arrived #${comment.chronoRank} of ${totalLiveRoots} top-level comments; currently #${comment.liveFbRank} in HN order.`;
+        meta.append(lateTag);
+      }
+
+      const author = document.createElement('span');
+      author.className = 'preview-author';
+      author.textContent = comment.author || 'unknown';
+      meta.append(author);
+      if (comment.createdAt > 0) {
+        appendText(meta, ` · ${relativeTime(comment.createdAt)}`);
+      }
+      if (comment.replyCount > 0) {
+        appendText(meta, ` · ${comment.replyCount.toLocaleString()} ${comment.replyCount === 1 ? 'reply' : 'replies'}`);
+      }
+      appendText(meta, ' · ');
+      meta.append(makeLink('', 'permalink', `https://news.ycombinator.com/item?id=${encodeURIComponent(comment.id)}`));
+      box.append(meta);
+
+      if (comment.parentContext) {
+        const parentBox = document.createElement('div');
+        parentBox.className = 'preview-parent-ctx';
+        if (comment.parentContext.available) {
+          appendText(parentBox, 'Replying to ');
+          parentBox.append(makeLink(
+            '',
+            comment.parentContext.author,
+            `https://news.ycombinator.com/item?id=${encodeURIComponent(comment.parentContext.id)}`
+          ));
+          appendText(parentBox, `: “${comment.parentContext.excerpt}”`);
+        } else if (comment.parentContext.id) {
+          appendText(parentBox, 'Replying to an ');
+          parentBox.append(makeLink(
+            '',
+            'unavailable parent comment',
+            `https://news.ycombinator.com/item?id=${encodeURIComponent(comment.parentContext.id)}`
+          ));
+        } else {
+          appendText(parentBox, 'Parent comment unavailable.');
+        }
+        box.append(parentBox);
+      }
+
+      box.append(createClampedProse(comment.blocks));
+
+      const renderReplyNode = reply => {
+        const replyWrap = document.createElement('div');
+        replyWrap.className = 'preview-reply';
+
+        const replyMeta = document.createElement('div');
+        replyMeta.className = 'preview-meta';
+        const replyTag = document.createElement('span');
+        replyTag.className = 'preview-tag';
+        replyTag.textContent = reply.replyLabel;
+        replyMeta.append(replyTag);
+        if (reply.role) {
+          const replyRole = document.createElement('span');
+          replyRole.className = 'preview-tag maker-tag';
+          replyRole.textContent = reply.role;
+          replyMeta.append(replyRole);
+        }
+        const replyAuthor = document.createElement('span');
+        replyAuthor.className = 'preview-author';
+        replyAuthor.textContent = reply.author || 'unknown';
+        replyMeta.append(replyAuthor);
+        if (reply.createdAt > 0) {
+          appendText(replyMeta, ` · ${relativeTime(reply.createdAt)}`);
+        }
+        appendText(replyMeta, ' · ');
+        replyMeta.append(makeLink('', 'permalink', `https://news.ycombinator.com/item?id=${encodeURIComponent(reply.id)}`));
+        replyWrap.append(replyMeta, createClampedProse(reply.blocks));
+        return replyWrap;
+      };
+
+      if (comment.topReply) {
+        box.append(renderReplyNode(comment.topReply));
+        const extraReplies = Array.isArray(comment.extraReplies) ? comment.extraReplies : [];
+        if (extraReplies.length > 0) {
+          const extraWrap = document.createElement('div');
+          extraWrap.className = 'preview-extra-roots';
+          extraWrap.hidden = true;
+          for (const extra of extraReplies) {
+            extraWrap.append(renderReplyNode(extra));
+          }
+          const moreRepliesBtn = document.createElement('button');
+          moreRepliesBtn.className = 'preview-more-text';
+          moreRepliesBtn.type = 'button';
+          const btnLabel = `Show ${extraReplies.length} more ${extraReplies.length === 1 ? 'reply' : 'replies'}`;
+          moreRepliesBtn.textContent = btnLabel;
+          moreRepliesBtn.setAttribute('aria-expanded', 'false');
+          moreRepliesBtn.addEventListener('click', () => {
+            const expanded = moreRepliesBtn.getAttribute('aria-expanded') !== 'true';
+            extraWrap.hidden = !expanded;
+            moreRepliesBtn.setAttribute('aria-expanded', String(expanded));
+            moreRepliesBtn.textContent = expanded ? 'Hide extra replies' : btnLabel;
+          });
+          box.append(extraWrap, moreRepliesBtn);
+        }
+      }
+
+      return box;
+    }
+
+    function createSearchResultNode(match, query, totalLiveRoots) {
+      const { entry, snippet } = match;
+      const box = document.createElement('div');
+      box.className = 'preview-card';
+
+      const meta = document.createElement('div');
+      meta.className = 'preview-meta';
+      if (entry.role) {
+        const roleTag = document.createElement('span');
+        roleTag.className = 'preview-tag maker-tag';
+        roleTag.textContent = entry.role;
+        meta.append(roleTag);
+      } else if (entry.lateArrival && entry.liveFbRank) {
+        const lateTag = document.createElement('span');
+        lateTag.className = 'preview-tag accent-tag';
+        lateTag.textContent = `Late arrival · HN #${entry.liveFbRank}`;
+        lateTag.title = `Arrived #${entry.chronoRank} of ${totalLiveRoots} top-level comments; currently #${entry.liveFbRank} in HN order.`;
+        meta.append(lateTag);
+      }
+
+      const author = document.createElement('span');
+      author.className = 'preview-author';
+      const rawAuthor = entry.author || 'unknown';
+      const authorRanges = snippet.authorMatched && entry.author ? findCaseInsensitiveRanges(rawAuthor, query) : [];
+      appendTextWithRanges(author, rawAuthor, authorRanges, 0);
+      meta.append(author);
+      if (entry.createdAt > 0) {
+        appendText(meta, ` · ${relativeTime(entry.createdAt)}`);
+      }
+      if (entry.replyCount > 0) {
+        appendText(meta, ` · ${entry.replyCount.toLocaleString()} ${entry.replyCount === 1 ? 'reply' : 'replies'}`);
+      }
+      appendText(meta, ' · ');
+      meta.append(makeLink('', 'permalink', `https://news.ycombinator.com/item?id=${encodeURIComponent(entry.id)}`));
+      box.append(meta);
+
+      if (entry.parentContext) {
+        const parentBox = document.createElement('div');
+        parentBox.className = 'preview-parent-ctx';
+        if (entry.parentContext.available) {
+          appendText(parentBox, 'Replying to ');
+          parentBox.append(makeLink(
+            '',
+            entry.parentContext.author,
+            `https://news.ycombinator.com/item?id=${encodeURIComponent(entry.parentContext.id)}`
+          ));
+          appendText(parentBox, `: “${entry.parentContext.excerpt}”`);
+        } else if (entry.parentContext.id) {
+          appendText(parentBox, 'Replying to an ');
+          parentBox.append(makeLink(
+            '',
+            'unavailable parent comment',
+            `https://news.ycombinator.com/item?id=${encodeURIComponent(entry.parentContext.id)}`
+          ));
+        } else {
+          appendText(parentBox, 'Parent comment unavailable.');
+        }
+        box.append(parentBox);
+      }
+
+      const excerptView = renderPreviewBlockList(snippet.excerptBlocks, query);
+      box.append(excerptView);
+
+      if (snippet.matchedHref) {
+        const urlNote = document.createElement('div');
+        urlNote.className = 'preview-matched-url';
+        appendText(urlNote, 'Matched link: ');
+        const matchedLink = document.createElement('a');
+        matchedLink.href = snippet.matchedHref;
+        matchedLink.target = '_blank';
+        matchedLink.rel = 'noopener noreferrer';
+        appendTextWithRanges(matchedLink, snippet.matchedHref, findCaseInsensitiveRanges(snippet.matchedHref, query), 0);
+        urlNote.append(matchedLink);
+        box.append(urlNote);
+      }
+
+      if (snippet.needsExpand) {
+        let fullView = null;
+        const expandBtn = document.createElement('button');
+        expandBtn.className = 'preview-more-text';
+        expandBtn.type = 'button';
+        expandBtn.textContent = 'Read full comment';
+        expandBtn.setAttribute('aria-expanded', 'false');
+        expandBtn.addEventListener('click', () => {
+          const expanded = expandBtn.getAttribute('aria-expanded') !== 'true';
+          if (expanded && !fullView) {
+            fullView = renderPreviewBlockList(entry.blocks, query);
+            excerptView.after(fullView);
+          }
+          excerptView.hidden = expanded;
+          if (fullView) fullView.hidden = !expanded;
+          expandBtn.setAttribute('aria-expanded', String(expanded));
+          expandBtn.textContent = expanded ? 'Show match excerpt' : 'Read full comment';
+        });
+        box.append(expandBtn);
+      }
+
+      return box;
+    }
+
+    function closeThreadPreview({ restoreFocus = false, keepScrollVisible = false } = {}) {
+      const prevId = previewState.openId;
+      previewState.token += 1;
+      if (previewState.filterTimer) {
+        clearTimeout(previewState.filterTimer);
+        previewState.filterTimer = 0;
+      }
+      previewState.controller?.abort();
+      previewState.controller = null;
+      if (previewState.activeDrawer) {
+        previewState.activeDrawer.remove();
+        previewState.activeDrawer = null;
+      }
+      previewState.openId = null;
+      if (!prevId) return;
+
+      const card = elements.list.querySelector(`[data-story-id="${CSS.escape(prevId)}"]`);
+      if (!card) return;
+      card.classList.remove('preview-open');
+      const btn = card.querySelector('.preview-action');
+      if (!btn) return;
+      btn.setAttribute('aria-expanded', 'false');
+      btn.textContent = 'Preview thread';
+      if (restoreFocus) {
+        if (keepScrollVisible) {
+          const stickyBottom = elements.filterShell.getBoundingClientRect().bottom;
+          const btnRect = btn.getBoundingClientRect();
+          if (btnRect.top < stickyBottom + 8) {
+            const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+            window.scrollTo({ top: Math.max(0, window.scrollY + btnRect.top - stickyBottom - 18), behavior });
+          }
+        }
+        btn.focus({ preventScroll: keepScrollVisible });
+      }
+    }
+
+    async function fetchPreviewJson(url, timeoutMs, parentSignal) {
+      if (parentSignal && parentSignal.aborted) {
+        throw new DOMException('Aborted', 'AbortError');
+      }
+      const localController = new AbortController();
+      let timedOut = false;
+      const onParentAbort = () => localController.abort();
+      if (parentSignal) parentSignal.addEventListener('abort', onParentAbort, { once: true });
+      const timer = setTimeout(() => {
+        timedOut = true;
+        localController.abort();
+      }, timeoutMs);
+
+      try {
+        const response = await fetch(url, { signal: localController.signal });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return await response.json();
+      } catch (error) {
+        if (parentSignal && parentSignal.aborted && !timedOut) {
+          throw new DOMException('Aborted', 'AbortError');
+        }
+        if (timedOut) {
+          throw new Error('Request timed out');
+        }
+        throw error;
+      } finally {
+        clearTimeout(timer);
+        if (parentSignal) parentSignal.removeEventListener('abort', onParentAbort);
+      }
+    }
+
+    function renderThreadPreviewContent(drawer, story, data) {
+      const keepFocusInDrawer = drawer.contains(document.activeElement);
+      drawer.replaceChildren();
+      const hnUrl = `https://news.ycombinator.com/item?id=${encodeURIComponent(story.objectID)}`;
+
+      const topBar = document.createElement('div');
+      topBar.className = 'preview-bar';
+      const summary = document.createElement('span');
+      summary.className = 'preview-status';
+      if (data.loadedCommentCount === 0) {
+        summary.textContent = 'No loaded comments yet';
+      } else {
+        const orderNote = data.orderingMode === 'hn_ranked'
+          ? 'HN-ranked'
+          : (data.orderingMode === 'arrival_syncing'
+            ? 'Arrival order · HN rank syncing'
+            : 'Arrival order · HN rank unavailable');
+        const partialNote = data.truncatedTree ? ' · partial tree' : '';
+        summary.textContent = `${data.participantCount.toLocaleString()} ${data.participantCount === 1 ? 'participant' : 'participants'} `
+          + `in ${data.loadedCommentCount.toLocaleString()} loaded ${data.loadedCommentCount === 1 ? 'comment' : 'comments'} · ${orderNote}${partialNote}`;
+      }
+      const topClose = document.createElement('button');
+      topClose.className = 'preview-close';
+      topClose.type = 'button';
+      topClose.textContent = 'Close preview';
+      topClose.addEventListener('click', () => closeThreadPreview({ restoreFocus: true }));
+      topBar.append(summary, topClose);
+      drawer.append(topBar);
+
+      const defaultBody = document.createElement('div');
+      defaultBody.className = 'preview-default-body';
+
+      let searchResultsBox = null;
+      if (data.loadedCommentCount >= PREVIEW_SEARCH_MIN_COMMENTS && Array.isArray(data.searchEntries) && data.searchEntries.length > 0) {
+        const filterBox = document.createElement('div');
+        filterBox.className = 'preview-filter-box';
+        const inputId = `preview-filter-input-${story.objectID}`;
+        const scopeId = `preview-filter-scope-${story.objectID}`;
+
+        const filterHead = document.createElement('div');
+        filterHead.className = 'preview-filter-head';
+        const label = document.createElement('label');
+        label.className = 'preview-filter-label';
+        label.htmlFor = inputId;
+        label.textContent = 'Filter loaded comments';
+        const scope = document.createElement('p');
+        scope.className = 'preview-filter-scope';
+        scope.id = scopeId;
+        const scopeOrder = data.orderingMode === 'hn_ranked'
+          ? 'grouped by HN thread, replies chronological'
+          : 'grouped by thread, replies chronological';
+        scope.textContent = `Searches text, links, and authors in ${data.loadedCommentCount.toLocaleString()} loaded comments`
+          + `${data.truncatedTree ? ' (partial tree)' : ''} · ${scopeOrder}.`;
+        filterHead.append(label, scope);
+
+        const input = document.createElement('input');
+        input.className = 'preview-filter-input';
+        input.id = inputId;
+        input.type = 'search';
+        input.autocomplete = 'off';
+        input.spellcheck = false;
+        input.placeholder = 'Find keyword, library, or author…';
+        input.setAttribute('aria-describedby', scopeId);
+
+        filterBox.append(filterHead, input);
+        drawer.append(filterBox);
+
+        searchResultsBox = document.createElement('div');
+        searchResultsBox.className = 'preview-search-results';
+        searchResultsBox.hidden = true;
+        const liveStatus = document.createElement('p');
+        liveStatus.className = 'preview-search-status';
+        liveStatus.setAttribute('role', 'status');
+        liveStatus.setAttribute('aria-live', 'polite');
+        const matchesList = document.createElement('div');
+        matchesList.className = 'preview-section';
+        searchResultsBox.append(liveStatus, matchesList);
+
+        const renderToken = previewState.token;
+        let activeQuery = '';
+        let currentMatches = [];
+        let visibleMatchCount = PREVIEW_SEARCH_PAGE_SIZE;
+        let isComposing = false;
+        let clearedViaEscapeOnKeydown = false;
+
+        const syncMatchList = (appendOnlyFrom = -1) => {
+          const total = currentMatches.length;
+          const partialNote = data.truncatedTree ? ' · partial tree' : '';
+          if (total === 0) {
+            liveStatus.textContent = `0 matching comments${partialNote}`;
+            matchesList.replaceChildren();
+            const empty = document.createElement('p');
+            empty.className = 'preview-search-empty';
+            empty.textContent = `No matches in ${data.loadedCommentCount.toLocaleString()} loaded comments${data.truncatedTree ? ' (partial tree)' : ''}.`;
+            matchesList.append(empty);
+            return;
+          }
+
+          const shown = Math.min(visibleMatchCount, total);
+          liveStatus.textContent = `Showing ${shown.toLocaleString()} of ${total.toLocaleString()} matching ${total === 1 ? 'comment' : 'comments'}${partialNote}`;
+
+          const existingMoreBtn = matchesList.querySelector('.preview-more-roots');
+          if (appendOnlyFrom >= 0 && existingMoreBtn) {
+            const frag = document.createDocumentFragment();
+            let firstAppended = null;
+            for (const m of currentMatches.slice(appendOnlyFrom, shown)) {
+              const cardNode = createSearchResultNode(m, activeQuery, data.totalLiveRoots);
+              if (!firstAppended) firstAppended = cardNode;
+              frag.append(cardNode);
+            }
+            existingMoreBtn.before(frag);
+            if (shown < total) {
+              const rem = Math.min(PREVIEW_SEARCH_PAGE_SIZE, total - shown);
+              existingMoreBtn.textContent = `Show ${rem} more matching ${rem === 1 ? 'comment' : 'comments'}`;
+            } else {
+              const btnHadFocus = existingMoreBtn === document.activeElement;
+              existingMoreBtn.remove();
+              if (btnHadFocus) {
+                const nextFocus = (firstAppended && firstAppended.querySelector('.preview-meta a')) || input;
+                nextFocus.focus({ preventScroll: true });
+              }
+            }
+            return;
+          }
+
+          matchesList.replaceChildren();
+          const frag = document.createDocumentFragment();
+          for (const m of currentMatches.slice(0, shown)) {
+            frag.append(createSearchResultNode(m, activeQuery, data.totalLiveRoots));
+          }
+          matchesList.append(frag);
+
+          if (shown < total) {
+            const moreMatchesBtn = document.createElement('button');
+            moreMatchesBtn.className = 'preview-more-roots';
+            moreMatchesBtn.type = 'button';
+            const rem = Math.min(PREVIEW_SEARCH_PAGE_SIZE, total - shown);
+            moreMatchesBtn.textContent = `Show ${rem} more matching ${rem === 1 ? 'comment' : 'comments'}`;
+            moreMatchesBtn.addEventListener('click', () => {
+              const prevShown = Math.min(visibleMatchCount, currentMatches.length);
+              visibleMatchCount += PREVIEW_SEARCH_PAGE_SIZE;
+              syncMatchList(prevShown);
+            });
+            matchesList.append(moreMatchesBtn);
+          }
+        };
+
+        const applyQueryNow = rawVal => {
+          if (renderToken !== previewState.token) return;
+          if (previewState.filterTimer) {
+            clearTimeout(previewState.filterTimer);
+            previewState.filterTimer = 0;
+          }
+          const trimmed = String(rawVal || '').trim();
+          if (!trimmed) {
+            activeQuery = '';
+            currentMatches = [];
+            visibleMatchCount = PREVIEW_SEARCH_PAGE_SIZE;
+            searchResultsBox.hidden = true;
+            matchesList.replaceChildren();
+            liveStatus.textContent = '';
+            defaultBody.hidden = false;
+            return;
+          }
+          if (trimmed === activeQuery && !searchResultsBox.hidden) return;
+          activeQuery = trimmed;
+          visibleMatchCount = PREVIEW_SEARCH_PAGE_SIZE;
+          currentMatches = searchLoadedComments(data.searchEntries, trimmed);
+          defaultBody.hidden = true;
+          searchResultsBox.hidden = false;
+          syncMatchList(-1);
+        };
+
+        const scheduleQuery = () => {
+          if (isComposing) return;
+          const val = input.value;
+          if (!val.trim()) {
+            applyQueryNow('');
+            return;
+          }
+          if (previewState.filterTimer) clearTimeout(previewState.filterTimer);
+          previewState.filterTimer = setTimeout(() => {
+            previewState.filterTimer = 0;
+            applyQueryNow(input.value);
+          }, 90);
+        };
+
+        input.addEventListener('compositionstart', () => { isComposing = true; });
+        input.addEventListener('compositionend', () => {
+          isComposing = false;
+          scheduleQuery();
+        });
+        input.addEventListener('input', scheduleQuery);
+        input.addEventListener('search', () => {
+          if (!isComposing) applyQueryNow(input.value);
+        });
+        input.addEventListener('keydown', event => {
+          if (event.key === 'Enter') {
+            event.preventDefault();
+            if (!isComposing) applyQueryNow(input.value);
+            return;
+          }
+          if (event.key !== 'Escape') return;
+          event.stopPropagation();
+          if (event.isComposing || isComposing || event.keyCode === 229) return;
+          if (input.value.length > 0) {
+            event.preventDefault();
+            clearedViaEscapeOnKeydown = true;
+            input.value = '';
+            applyQueryNow('');
+            return;
+          }
+          if (!event.repeat && !clearedViaEscapeOnKeydown) {
+            event.preventDefault();
+            closeThreadPreview({ restoreFocus: true, keepScrollVisible: true });
+          }
+        });
+        input.addEventListener('keyup', event => {
+          if (event.key === 'Escape') clearedViaEscapeOnKeydown = false;
+        });
+      }
+
+      if (story._xray && story._xray.topology === 'merged') {
+        const canonical = findCanonicalSibling(story, state.clockHits.length ? state.clockHits : state.hits);
+        if (canonical) {
+          const mergedNote = document.createElement('div');
+          mergedNote.className = 'preview-parent-ctx';
+          appendText(mergedNote, 'Moderator-merged stub — active discussion is in ');
+          mergedNote.append(makeLink(
+            '',
+            `${canonical.title || 'canonical thread'} (${Number(canonical.num_comments || 0).toLocaleString()} comments)`,
+            `https://news.ycombinator.com/item?id=${encodeURIComponent(canonical.objectID)}`
+          ));
+          appendText(mergedNote, '.');
+          defaultBody.append(mergedNote);
+        }
+      }
+
+      if (data.submissionBlocks.length > 0) {
+        const subSection = document.createElement('div');
+        subSection.className = 'preview-section';
+        const subHeading = document.createElement('p');
+        subHeading.className = 'preview-heading';
+        subHeading.textContent = safeArticleUrl(story.url) ? 'Submission note' : 'Submission text';
+        const subBox = document.createElement('div');
+        subBox.className = 'preview-submission';
+        subBox.append(createClampedProse(data.submissionBlocks));
+        subSection.append(subHeading, subBox);
+        defaultBody.append(subSection);
+      }
+
+      if (data.featuredRoots.length > 0) {
+        const rootSection = document.createElement('div');
+        rootSection.className = 'preview-section';
+        const rootHeading = document.createElement('p');
+        rootHeading.className = 'preview-heading';
+        rootHeading.textContent = data.orderingMode === 'hn_ranked'
+          ? 'HN-ranked comments'
+          : 'Comments (by arrival)';
+        rootSection.append(rootHeading);
+
+        for (const root of data.featuredRoots) {
+          rootSection.append(createPreviewCommentNode(root, data.totalLiveRoots));
+        }
+
+        if (data.extraRoots.length > 0) {
+          const extraWrap = document.createElement('div');
+          extraWrap.className = 'preview-extra-roots';
+          extraWrap.hidden = true;
+          for (const extra of data.extraRoots) {
+            extraWrap.append(createPreviewCommentNode(extra, data.totalLiveRoots));
+          }
+          const moreBtn = document.createElement('button');
+          moreBtn.className = 'preview-more-roots';
+          moreBtn.type = 'button';
+          const moreLabel = `Show ${data.extraRoots.length} more ${data.orderingMode === 'hn_ranked' ? 'HN-ranked ' : ''}${data.extraRoots.length === 1 ? 'comment' : 'comments'}`;
+          moreBtn.textContent = moreLabel;
+          moreBtn.setAttribute('aria-expanded', 'false');
+          moreBtn.addEventListener('click', () => {
+            const expanded = moreBtn.getAttribute('aria-expanded') !== 'true';
+            extraWrap.hidden = !expanded;
+            moreBtn.setAttribute('aria-expanded', String(expanded));
+            moreBtn.textContent = expanded ? 'Show fewer comments' : moreLabel;
+          });
+          rootSection.append(extraWrap, moreBtn);
+        }
+
+        defaultBody.append(rootSection);
+      }
+
+      if (data.makerExchanges.length > 0) {
+        const makerSection = document.createElement('div');
+        makerSection.className = 'preview-section';
+        const makerHeading = document.createElement('p');
+        makerHeading.className = 'preview-heading';
+        makerHeading.textContent = 'Submitter & author replies';
+        makerSection.append(makerHeading);
+        for (const item of data.makerExchanges) {
+          makerSection.append(createPreviewCommentNode(item, data.totalLiveRoots));
+        }
+        defaultBody.append(makerSection);
+      }
+
+      if (data.linksMentioned.length > 0) {
+        const details = document.createElement('details');
+        details.className = 'preview-links';
+        const linksSummary = document.createElement('summary');
+        linksSummary.className = 'preview-links-summary';
+        const chevron = document.createElementNS(SVG_NS, 'svg');
+        chevron.setAttribute('class', 'formula-chevron');
+        chevron.setAttribute('viewBox', '0 0 16 16');
+        chevron.setAttribute('fill', 'currentColor');
+        chevron.setAttribute('aria-hidden', 'true');
+        chevron.setAttribute('focusable', 'false');
+        const chevronPath = document.createElementNS(SVG_NS, 'path');
+        chevronPath.setAttribute('d', 'M5.5 2.5 11 8l-5.5 5.5-1.4-1.4L8.2 8 4.1 3.9z');
+        chevron.append(chevronPath);
+        linksSummary.append(chevron, document.createTextNode(`Links mentioned (${data.linksMentioned.length})`));
+        details.append(linksSummary);
+
+        const list = document.createElement('ul');
+        list.className = 'preview-links-list';
+        for (const item of data.linksMentioned) {
+          const li = document.createElement('li');
+          li.className = 'preview-link-item';
+          const mainLink = makeLink('preview-link-main', item.label, item.href);
+          mainLink.title = item.href;
+
+          const sub = document.createElement('span');
+          sub.className = 'preview-link-sub';
+          const countPrefix = item.mentionCount >= 2 ? `${item.mentionCount} commenters · ` : '';
+          appendText(sub, `${countPrefix}via ${item.author} (`);
+          sub.append(makeLink('', 'comment', `https://news.ycombinator.com/item?id=${encodeURIComponent(item.commentId)}`));
+          appendText(sub, item.excerpt ? `) — “${item.excerpt}”` : ')');
+
+          li.append(mainLink, sub);
+          list.append(li);
+        }
+        details.append(list);
+        defaultBody.append(details);
+      }
+
+      drawer.append(defaultBody);
+      if (searchResultsBox) drawer.append(searchResultsBox);
+
+      const footer = document.createElement('div');
+      footer.className = 'preview-footer';
+      footer.append(makeLink('', 'Open full discussion on Hacker News ↗', hnUrl));
+      if (data.featuredRoots.length > 0 || data.makerExchanges.length > 0) {
+        const bottomClose = document.createElement('button');
+        bottomClose.className = 'preview-close';
+        bottomClose.type = 'button';
+        bottomClose.textContent = 'Close preview';
+        bottomClose.addEventListener('click', () => closeThreadPreview({ restoreFocus: true, keepScrollVisible: true }));
+        footer.append(bottomClose);
+      }
+      drawer.append(footer);
+      if (keepFocusInDrawer) {
+        topClose.focus({ preventScroll: true });
+      }
+    }
+
+    async function openThreadPreview(story, card, button) {
+      const storyId = String(story.objectID);
+      const focusWasInSamePreview = previewState.openId === storyId
+        && Boolean(previewState.activeDrawer && previewState.activeDrawer.contains(document.activeElement));
+      const beforeTop = card.getBoundingClientRect().top;
+      closeThreadPreview({ restoreFocus: false });
+      const afterTop = card.getBoundingClientRect().top;
+      if (Math.abs(afterTop - beforeTop) > 1) {
+        window.scrollBy({ top: afterTop - beforeTop, behavior: 'instant' });
+      }
+
+      const token = ++previewState.token;
+      previewState.openId = storyId;
+      card.classList.add('preview-open');
+      button.setAttribute('aria-expanded', 'true');
+      button.textContent = 'Hide preview';
+
+      const drawer = document.createElement('section');
+      drawer.className = 'thread-preview';
+      drawer.id = `thread-preview-${storyId}`;
+      drawer.tabIndex = -1;
+      drawer.setAttribute('role', 'region');
+      drawer.setAttribute('aria-label', `Thread preview for ${story.title || 'story'}`);
+      previewState.activeDrawer = drawer;
+      card.append(drawer);
+
+      if (previewState.cache.has(storyId)) {
+        const cached = previewState.cache.get(storyId);
+        previewState.cache.delete(storyId);
+        previewState.cache.set(storyId, cached);
+        renderThreadPreviewContent(drawer, story, cached);
+        if (focusWasInSamePreview) {
+          drawer.querySelector('.preview-close')?.focus({ preventScroll: true });
+        }
+        return;
+      }
+
+      const controller = new AbortController();
+      previewState.controller = controller;
+
+      const loadingBar = document.createElement('div');
+      loadingBar.className = 'preview-bar';
+      const loadingStatus = document.createElement('span');
+      loadingStatus.className = 'preview-status';
+      loadingStatus.setAttribute('role', 'status');
+      const spinner = document.createElement('span');
+      spinner.className = 'spinner';
+      spinner.setAttribute('aria-hidden', 'true');
+      loadingStatus.append(spinner, document.createTextNode('Loading thread preview…'));
+      const cancelBtn = document.createElement('button');
+      cancelBtn.className = 'preview-close';
+      cancelBtn.type = 'button';
+      cancelBtn.textContent = 'Close preview';
+      cancelBtn.addEventListener('click', () => closeThreadPreview({ restoreFocus: true }));
+      loadingBar.append(loadingStatus, cancelBtn);
+      drawer.append(loadingBar);
+      if (focusWasInSamePreview) {
+        cancelBtn.focus({ preventScroll: true });
+      }
+
+      const immediateBlocks = parseHnHtml(story.story_text || '');
+      if (immediateBlocks.length > 0) {
+        const subSection = document.createElement('div');
+        subSection.className = 'preview-section';
+        const subHeading = document.createElement('p');
+        subHeading.className = 'preview-heading';
+        subHeading.textContent = safeArticleUrl(story.url) ? 'Submission note' : 'Submission text';
+        const subBox = document.createElement('div');
+        subBox.className = 'preview-submission';
+        subBox.append(createClampedProse(immediateBlocks));
+        subSection.append(subHeading, subBox);
+        drawer.append(subSection);
+      }
+
+      try {
+        const encodedId = encodeURIComponent(storyId);
+        const [algItem, fbStory] = await Promise.all([
+          fetchPreviewJson(`https://hn.algolia.com/api/v1/items/${encodedId}`, 7500, controller.signal),
+          fetchPreviewJson(`https://hacker-news.firebaseio.com/v0/item/${encodedId}.json`, 3200, controller.signal)
+            .catch(err => {
+              if (err instanceof DOMException && err.name === 'AbortError') throw err;
+              return null;
+            })
+        ]);
+        if (token !== previewState.token) return;
+
+        const nowSeconds = Date.now() / 1000;
+        const replyTargetIds = pickReplyLookupRootIds(algItem, fbStory, nowSeconds);
+
+        const fbRepliesByRoot = {};
+        if (replyTargetIds.length > 0) {
+          const rootItems = await Promise.all(
+            replyTargetIds.map(rootId =>
+              fetchPreviewJson(
+                `https://hacker-news.firebaseio.com/v0/item/${encodeURIComponent(rootId)}.json`,
+                2200,
+                controller.signal
+              ).catch(err => {
+                if (err instanceof DOMException && err.name === 'AbortError') throw err;
+                return null;
+              })
+            )
+          );
+          if (token !== previewState.token) return;
+          for (const rootItem of rootItems) {
+            if (rootItem && Array.isArray(rootItem.kids)) {
+              fbRepliesByRoot[String(rootItem.id)] = rootItem.kids;
+            }
+          }
+        }
+
+        const knownPool = state.clockHits.length ? state.clockHits : state.hits;
+        const knownStoriesById = new Map(knownPool.map(hit => [String(hit.objectID), hit]));
+        const finalData = buildThreadPreview(algItem, fbStory, fbRepliesByRoot, story, nowSeconds, knownStoriesById);
+
+        if (previewState.cache.size >= PREVIEW_CACHE_LIMIT) {
+          const oldestKey = previewState.cache.keys().next().value;
+          previewState.cache.delete(oldestKey);
+        }
+        previewState.cache.set(storyId, finalData);
+        renderThreadPreviewContent(drawer, story, finalData);
+      } catch (error) {
+        if (token !== previewState.token) return;
+        if (error instanceof DOMException && error.name === 'AbortError') return;
+
+        const keepFocusOnError = drawer.contains(document.activeElement);
+        loadingBar.replaceChildren();
+        const errTitle = document.createElement('span');
+        errTitle.className = 'preview-status';
+        errTitle.setAttribute('role', 'alert');
+        errTitle.textContent = 'Thread comments could not be loaded right now.';
+        loadingBar.append(errTitle, cancelBtn);
+
+        const errRow = document.createElement('div');
+        errRow.className = 'preview-error';
+        const retryBtn = document.createElement('button');
+        retryBtn.className = 'preview-close';
+        retryBtn.type = 'button';
+        retryBtn.textContent = 'Try again';
+        retryBtn.addEventListener('click', () => openThreadPreview(story, card, button));
+        const hnFallback = makeLink('', 'Open discussion on Hacker News ↗', `https://news.ycombinator.com/item?id=${encodeURIComponent(storyId)}`);
+        errRow.append(retryBtn, hnFallback);
+        drawer.append(errRow);
+        if (keepFocusOnError) {
+          retryBtn.focus({ preventScroll: true });
+        }
+      } finally {
+        if (token === previewState.token) {
+          previewState.controller = null;
+        }
+      }
+    }
+
+    function toggleThreadPreview(story, card, button) {
+      if (previewState.openId === String(story.objectID)) {
+        closeThreadPreview({ restoreFocus: true });
+      } else {
+        openThreadPreview(story, card, button);
+      }
+    }
+
     function createStoryCard(story, markedMiss) {
       const hnUrl = `https://news.ycombinator.com/item?id=${encodeURIComponent(story.objectID)}`;
       const articleUrl = safeArticleUrl(story.url);
@@ -2555,6 +5003,14 @@
         appendText(context, ' · ');
       }
       appendText(context, `${relativeTime(story.created_at_i)} · by ${story.author || 'unknown'} · #${story.rank}`);
+      const mirrorUrl = extractArchiveMirror(story);
+      if (mirrorUrl) {
+        appendText(context, ' · ');
+        const mirrorLink = makeLink('', 'archive mirror', mirrorUrl);
+        mirrorLink.title = 'Archive mirror included in the HN submission note.';
+        mirrorLink.dataset.readTarget = String(story.objectID);
+        context.append(mirrorLink);
+      }
       if (xray && xray.isSecondChance) {
         appendText(context, ' ');
         const scp = document.createElement('span');
@@ -2633,11 +5089,14 @@
       discuss.dataset.readTarget = String(story.objectID);
       actions.append(discuss);
 
-      if (articleUrl) {
-        const readArticle = makeLink('story-action article-action', 'Submission', articleUrl);
-        readArticle.dataset.readTarget = String(story.objectID);
-        actions.append(readArticle);
-      }
+      const previewBtn = document.createElement('button');
+      previewBtn.className = 'story-action article-action preview-action';
+      previewBtn.type = 'button';
+      previewBtn.textContent = 'Preview thread';
+      previewBtn.setAttribute('aria-expanded', 'false');
+      previewBtn.setAttribute('aria-controls', `thread-preview-${story.objectID}`);
+      previewBtn.addEventListener('click', () => toggleThreadPreview(story, article, previewBtn));
+      actions.append(previewBtn);
 
       if (story.hiddenByEmber) {
         const missToggle = document.createElement('button');
@@ -2666,7 +5125,45 @@
       return article;
     }
 
+    function appendLoadMoreButton() {
+      const existing = elements.list.querySelector('.load-more');
+      if (existing) existing.remove();
+      if (state.visibleCount >= state.stories.length) return;
+
+      const loadMore = document.createElement('button');
+      loadMore.className = 'load-more';
+      loadMore.type = 'button';
+      loadMore.textContent = `Show more (${state.stories.length - state.visibleCount} remaining)`;
+      loadMore.addEventListener('click', () => {
+        const previousCount = state.visibleCount;
+        state.visibleCount = Math.min(state.stories.length, previousCount + PAGE_SIZE);
+        const markedMisses = readMissStore().misses;
+        const fragment = document.createDocumentFragment();
+        state.stories.slice(previousCount, state.visibleCount).forEach(story => {
+          fragment.append(createStoryCard(story, Boolean(markedMisses[String(story.objectID)])));
+        });
+        loadMore.before(fragment);
+        if (state.visibleCount < state.stories.length) {
+          loadMore.textContent = `Show more (${state.stories.length - state.visibleCount} remaining)`;
+          loadMore.focus();
+        } else {
+          const firstNewCard = elements.list.querySelector(
+            `[data-story-id="${CSS.escape(String(state.stories[previousCount].objectID))}"] .story-title`
+          );
+          loadMore.remove();
+          if (firstNewCard) firstNewCard.focus();
+        }
+      });
+      elements.list.append(loadMore);
+    }
+
     function renderStories() {
+      const focusWasInPreview = Boolean(
+        previewState.activeDrawer && previewState.activeDrawer.contains(document.activeElement)
+      );
+      const previousOpenId = previewState.openId;
+      closeThreadPreview({ restoreFocus: false });
+
       elements.list.replaceChildren();
       const visibleStories = state.stories.slice(0, state.visibleCount);
       const markedMisses = readMissStore().misses;
@@ -2693,19 +5190,13 @@
         fragment.append(createStoryCard(story, Boolean(markedMisses[String(story.objectID)])));
       });
       elements.list.append(fragment);
+      appendLoadMoreButton();
 
-      if (state.visibleCount < state.stories.length) {
-        const loadMore = document.createElement('button');
-        loadMore.className = 'load-more';
-        loadMore.type = 'button';
-        loadMore.textContent = `Show more (${state.stories.length - state.visibleCount} remaining)`;
-        loadMore.addEventListener('click', () => {
-          state.visibleCount += PAGE_SIZE;
-          renderStories();
-          const nextButton = elements.list.querySelector('.load-more');
-          if (nextButton) nextButton.focus();
-        });
-        elements.list.append(loadMore);
+      if (focusWasInPreview && previousOpenId) {
+        const survivingBtn = elements.list.querySelector(
+          `[data-story-id="${CSS.escape(previousOpenId)}"] .preview-action`
+        ) || elements.list.querySelector('.preview-action');
+        if (survivingBtn) survivingBtn.focus();
       }
     }
 
@@ -3172,6 +5663,7 @@
 
       state.isLoading = true;
       state.visibleCount = PAGE_SIZE;
+      closeThreadPreview({ restoreFocus: false });
       elements.list.setAttribute('aria-busy', 'true');
       setStatus('Finding conversations…', true);
       renderSkeletons();
@@ -3290,6 +5782,18 @@
     });
     elements.theme.addEventListener('click', () => {
       setTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !previewState.openId) return;
+      const active = document.activeElement;
+      const inDrawer = Boolean(previewState.activeDrawer && previewState.activeDrawer.contains(active));
+      const onToggle = Boolean(active && active.classList && active.classList.contains('preview-action')
+        && active.getAttribute('aria-expanded') === 'true');
+      const onBody = !active || active === document.body || active === document.documentElement;
+      if (inDrawer || onToggle || onBody) {
+        event.preventDefault();
+        closeThreadPreview({ restoreFocus: true, keepScrollVisible: true });
+      }
     });
 
     applySavedFilters();
