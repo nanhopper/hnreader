@@ -12,6 +12,7 @@ The HN front page ranks stories by a points/time decay formula, and raw sorts ha
 - ✦ **Craft mode** — isolates quiet technical repos, demos, papers, and essays (`rescued` badges mark silent gems below the Ember floor)
 - 🔬 **Comments mode** — audit Ember by browsing raw comment thresholds, with everything Ember would have hidden marked
 - 🩻 **Zero-request Thread X-Ray** — reconstructs root-comment timestamps (~14 s median precision) from monotonic HN item IDs to render 12-bin conversation-pulse sparklines, `wide` / `deep` / `merged` thread-shape pills, and Second-Chance Pool front-page rescues (`⚡ front page Xh ago`)
+- 📖 **On-demand Thread Preview & Snapshot Filter** — zero background calls on load; clicking **Preview thread** joins Algolia's comment tree with HN's Firebase `kids` ordering (bounded to at most 5 requests) to render submission notes, **HN-ranked comments** with **Late arrival** annotations and top-ranked replies, **Submitter & author replies** with parent context, collapsed **Links mentioned**, and instant in-memory **Filter loaded comments** across the full loaded snapshot (including 350+ comment threads that HN paginates across `?p=2+`)
 - 🎛️ **How Ember & Craft work** — in-app explainer with side-by-side Ember and Craft formulas, live counterfactual slider diff, `Ember v2 / v1` engine switch, and a **Blind A/B taste check**
 - 🔎 Find and rank HN stories over 24 h / 3 d / 7 d / 30 d windows
 - ⏱️ Trim the list to the time you actually have with a minimum-Ember threshold

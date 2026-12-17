@@ -16,11 +16,30 @@ const {
   buildItemClock,
   analyzeThread,
   buildMissExport,
+  decodeHnEntities,
+  safeHnUrl,
+  formatHnLinkLabel,
+  parseHnHtml,
+  extractArchiveMirror,
+  isSelfIdentifiedAuthor,
+  normalizeMentionKey,
+  findCaseInsensitiveRanges,
+  pickReplyLookupRootIds,
+  buildSearchMatchSnippet,
+  searchLoadedComments,
+  clampPreviewBlocks,
+  buildThreadPreview,
   EMBER_DEFAULTS,
   EMBER_LIMITS
 } = new Function(
   `${constants}\n${grab('buildItemClock')}\n${grab('analyzeThread')}\n${grab('emberScore')}\n${grab('emberScoreV2')}\n${grab('craftScore')}\n${grab('buildMissExport')}\n`
-  + 'return { emberScore, emberScoreV2, craftScore, buildItemClock, analyzeThread, buildMissExport, EMBER_DEFAULTS, EMBER_LIMITS };'
+  + `${grab('decodeHnEntities')}\n${grab('safeHnUrl')}\n${grab('formatHnLinkLabel')}\n${grab('parseHnHtml')}\n${grab('extractArchiveMirror')}\n`
+  + `${grab('isSelfIdentifiedAuthor')}\n${grab('normalizeMentionKey')}\n${grab('findCaseInsensitiveRanges')}\n${grab('pickReplyLookupRootIds')}\n`
+  + `${grab('buildSearchMatchSnippet')}\n${grab('searchLoadedComments')}\n${grab('clampPreviewBlocks')}\n${grab('buildThreadPreview')}\n`
+  + 'return { emberScore, emberScoreV2, craftScore, buildItemClock, analyzeThread, buildMissExport, '
+  + 'decodeHnEntities, safeHnUrl, formatHnLinkLabel, parseHnHtml, extractArchiveMirror, isSelfIdentifiedAuthor, '
+  + 'normalizeMentionKey, findCaseInsensitiveRanges, pickReplyLookupRootIds, buildSearchMatchSnippet, searchLoadedComments, '
+  + 'clampPreviewBlocks, buildThreadPreview, EMBER_DEFAULTS, EMBER_LIMITS };'
 )();
 
 const now = Math.floor(Date.now() / 1000);
@@ -284,6 +303,301 @@ const silentEssay = {
 const craftRescuesSilentGems = emberScore(silentEssay, now, EMBER_DEFAULTS) < 8.5
   && craftScore(silentEssay, now, EMBER_DEFAULTS) >= 9.0;
 
+// Thread preview & HTML sanitizer invariants:
+// 1. Single-pass entity decoding (no double-unescaping), relative HN link resolution, javascript: rejection, script stripping.
+const sanitizerBlocks = parseHnHtml(
+  '&amp;lt;script&amp;gt;alert(1)&amp;lt;/script&amp;gt;'
+  + '<p>&gt; Quoted line<p>Check <a href="javascript:alert(1)">bad</a> and '
+  + '<a href="item?id=9224">item 9224</a> and '
+  + '<a href="https:&#x2F;&#x2F;example.org&#x2F;deep&#x2F;specification&#x2F;v2?id=7#sec-3">https:&#x2F;&#x2F;example.org&#x2F;deep...</a>'
+  + '<script>evil()</script><pre><code>const x = 1 &lt; 2;</code></pre>'
+);
+const previewSanitizerSafe = sanitizerBlocks.length === 4
+  && sanitizerBlocks[0].text === '&lt;script&gt;alert(1)&lt;/script&gt;'
+  && sanitizerBlocks[1].type === 'quote'
+  && sanitizerBlocks[2].runs.some(r => r.kind === 'link' && r.href === 'https://news.ycombinator.com/item?id=9224')
+  && sanitizerBlocks[2].runs.some(r => r.kind === 'link' && r.href === 'https://example.org/deep/specification/v2?id=7#sec-3')
+  && !sanitizerBlocks[2].runs.some(r => r.kind === 'link' && /javascript/i.test(r.href || ''))
+  && !sanitizerBlocks[2].text.includes('evil')
+  && sanitizerBlocks[3].type === 'code'
+  && sanitizerBlocks[3].text === 'const x = 1 < 2;';
+
+// 2. Verified archive mirror extraction rejects spoofed query-param hosts and accepts exact archive hosts.
+const archiveMirrorSafe = extractArchiveMirror({
+  url: 'https://example.com/post',
+  story_text: '<a href="https://evil.example.org/?u=https://web.archive.org/foo">spoof</a>'
+}) === null && extractArchiveMirror({
+  url: 'https://example.com/post',
+  story_text: '<a href="https:&#x2F;&#x2F;web.archive.org&#x2F;web&#x2F;20261216&#x2F;https://example.com/post">mirror</a>'
+}) === 'https://web.archive.org/web/20261216/https://example.com/post';
+
+// 3. Cross-endpoint join: filters dead/missing Firebase kids before ranking, flags genuine Late arrival,
+//    demotes <30m 0-reply visibility-slot boosts below established roots, and withholds "Top-ranked reply"
+//    when Firebase's #1 reply is missing from Algolia.
+const syntheticRoots = Array.from({ length: 20 }, (_, i) => ({
+  id: 1001 + i,
+  author: `reader_${i + 1}`,
+  created_at_i: now - (22 - i) * 600,
+  text: `Root discussion comment number ${i + 1} with substantive prose.`,
+  children: i === 17
+    ? [
+        { id: 2001, author: null, created_at_i: now - 1500, text: '', children: [] }, // deleted #1 reply
+        { id: 2002, author: 'replier_b', created_at_i: now - 1400, text: 'Available second reply.', children: [] },
+        { id: 2003, author: 'replier_c', created_at_i: now - 1300, text: 'Available third reply.', children: [] }
+      ]
+    : []
+}));
+// Make root #20 (id 1020) a 3-minute-old 0-reply fresh visibility boost sitting at fb.kids[0]!
+syntheticRoots[19].created_at_i = now - 180;
+// Add a deleted parent (#3000) holding a self-identified author reply (#3001) + follow-up (#3002), plus OP reply (#3003).
+const treeWithMakerAndLinks = {
+  id: 1000,
+  author: 'submitter_op',
+  url: 'https://example.org/paper',
+  text: 'See companion thread <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=8863">8863</a>',
+  children: [
+    ...syntheticRoots,
+    {
+      id: 3000,
+      author: null,
+      created_at_i: now - 5000,
+      text: '',
+      children: [
+        {
+          id: 3001,
+          author: 'paper_author',
+          created_at_i: now - 3200,
+          text: 'Author here. Benchmark details are in <a href="https:&#x2F;&#x2F;github.com&#x2F;org&#x2F;repo#bench">repo#bench</a>.',
+          children: []
+        },
+        {
+          id: 3002,
+          author: 'submitter_op',
+          created_at_i: now - 3000,
+          text: 'Submitted this because section 4 surprised me; see <a href="https:&#x2F;&#x2F;github.com&#x2F;org&#x2F;repo#bench">same link</a>.',
+          children: []
+        }
+      ]
+    }
+  ]
+};
+const previewJoined = buildThreadPreview(
+  treeWithMakerAndLinks,
+  { kids: [999999, 1020, 1018, 1002, 1005] }, // 999999 is dead/missing; 1020 is fresh <30m 0-reply boost; 1018 is late arrival (#18/20 -> liveFbRank #2)
+  { '1018': [2001, 2003, 2002] }, // 2001 missing -> 2003 must be labeled 'Reply', NOT 'Top-ranked reply'
+  { objectID: '1000', author: 'submitter_op', url: 'https://example.org/paper' },
+  now,
+  new Map([['8863', { objectID: '8863', title: 'My YC app: Dropbox', points: 104, num_comments: 71 }]])
+);
+const previewJoinAccurate = previewJoined.orderingMode === 'hn_ranked'
+  && previewJoined.featuredRoots[0].id === 1018 // established #1018 placed ahead of fresh boost #1020
+  && previewJoined.featuredRoots[0].liveFbRank === 2 // true rank among resolved live roots preserved
+  && previewJoined.featuredRoots[0].lateArrival === true
+  && previewJoined.featuredRoots[0].topReply.id === 2003
+  && previewJoined.featuredRoots[0].topReply.replyLabel === 'Reply'
+  && previewJoined.featuredRoots[0].extraReplies.length === 1
+  && previewJoined.featuredRoots[0].extraReplies[0].id === 2002
+  && previewJoined.makerExchanges.length === 2
+  && previewJoined.makerExchanges[0].role === 'Self-identified author'
+  && previewJoined.makerExchanges[0].parentContext.available === false
+  && previewJoined.makerExchanges[1].role === 'Submitter'
+  && previewJoined.linksMentioned.length === 1
+  && previewJoined.linksMentioned[0].href === 'https://github.com/org/repo#bench'
+  && previewJoined.linksMentioned[0].mentionCount === 2;
+
+// 4. Zero Firebase overlap / Firebase null degrades honestly without losing Algolia comments,
+//    quoted "I wrote this" does NOT false-trigger Self-identified author, and dual char+block clamp bounds giant single paragraphs.
+const zeroOverlapPreview = buildThreadPreview(
+  {
+    id: 4000,
+    author: 'op',
+    children: [{
+      id: 4001,
+      author: 'commenter',
+      created_at_i: now - 900,
+      text: 'People used to say "Author here, I wrote this" all the time. ' + 'word '.repeat(220),
+      children: []
+    }]
+  },
+  { kids: [88888, 88889] },
+  null,
+  { objectID: '4000', author: 'op' },
+  now
+);
+const clampedCheck = clampPreviewBlocks(zeroOverlapPreview.featuredRoots[0].blocks);
+const tinyRemainderBlocks = parseHnHtml('First paragraph of reasonable size.<p>Second paragraph.<p>Third paragraph.<p>Short tail.');
+const tinyRemainderUnclamped = clampPreviewBlocks(tinyRemainderBlocks).clamped === false;
+const waybackFormatted = formatHnLinkLabel(
+  'https://web.archive.org/web/20261216004833/https://openintelligence.foundation/protect-open-models/',
+  'https://web.archive.org/web/20261216004833/https://openintel...'
+) === 'web.archive.org · openintelligence.foundation/protect-open-…';
+const bareLinkNoEcho = buildThreadPreview(
+  {
+    id: 4100,
+    author: 'op',
+    url: 'https://example.org/post',
+    children: [
+      {
+        id: 4101,
+        author: 'op',
+        created_at_i: now - 600,
+        text: '<a href="https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Tethering">https:&#x2F;&#x2F;en.wikipedia.org&#x2F;wiki&#x2F;Tethering</a>',
+        children: []
+      },
+      {
+        id: 4102,
+        author: 'reader',
+        created_at_i: now - 300,
+        text: 'See <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=4101">4101</a> and <a href="https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=8863">8863</a>',
+        children: []
+      }
+    ]
+  },
+  { kids: [4101, 4102] },
+  null,
+  { objectID: '4100', author: 'op', url: 'https://example.org/post' },
+  now,
+  new Map([['8863', { objectID: '8863', title: 'My YC app: Dropbox', points: 104, num_comments: 71 }]])
+);
+const previewFallbacksAndClampsHold = zeroOverlapPreview.orderingMode === 'arrival_syncing'
+  && zeroOverlapPreview.featuredRoots.length === 1
+  && !zeroOverlapPreview.featuredRoots[0].liveFbRank
+  && zeroOverlapPreview.makerExchanges.length === 0
+  && isSelfIdentifiedAuthor('> Author here\n<p>He said "Author here" yesterday.') === false
+  && clampedCheck.clamped === true
+  && clampedCheck.previewBlocks[0].text.length < zeroOverlapPreview.featuredRoots[0].blocks[0].text.length
+  && tinyRemainderUnclamped
+  && waybackFormatted
+  && bareLinkNoEcho.featuredRoots[0].role === 'Submitter'
+  && bareLinkNoEcho.linksMentioned[0].excerpt === ''
+  && bareLinkNoEcho.linksMentioned.some(l => l.label === 'Comment in this thread by op')
+  && bareLinkNoEcho.linksMentioned.some(l => l.label === 'HN · My YC app: Dropbox (104p · 71c)');
+
+// 5. In-thread loaded-comment filter invariants:
+//    - <25 loaded comments keeps searchEntries empty; >=25 indexes every live comment once (including under deleted roots)
+//    - literal substring matching handles regex metacharacters ('c++', '[pdf]'), inline-formatting spans ('<i>open</i> source'),
+//      Unicode length-changing folds ('İstanbul'), author-only matches, abbreviated URL destinations, and deep-clamp centering.
+const small24 = buildThreadPreview(
+  {
+    id: 5000,
+    author: 'op',
+    children: Array.from({ length: 24 }, (_, i) => ({
+      id: 5001 + i, author: `u_${i}`, created_at_i: now - 600 + i, text: `Short note ${i}`, children: []
+    }))
+  },
+  null,
+  null,
+  { objectID: '5000', author: 'op' },
+  now
+);
+const searchableTree = {
+  id: 6000,
+  author: 'op',
+  children: [
+    ...Array.from({ length: 24 }, (_, i) => ({
+      id: 6001 + i,
+      author: i === 5 ? 'zig_maintainer' : `dev_${i}`,
+      created_at_i: now - 3000 + i * 10,
+      text: i === 2
+        ? 'We love <i>open</i> source C++20 and [pdf] specs.'
+        : (i === 3
+          ? `${' filler'.repeat(180)} buried io_uring kernel benchmark at the very bottom.`
+          : (i === 4
+            ? 'Read <a href="https:&#x2F;&#x2F;example.org&#x2F;very&#x2F;deeply&#x2F;nested&#x2F;archive&#x2F;directory&#x2F;structure&#x2F;2026&#x2F;hidden-gem-paper.pdf">https:&#x2F;&#x2F;example.org&#x2F;very&#x2F;deep...</a>'
+            : `Standard comment ${i}`)),
+      children: []
+    })),
+    {
+      id: 6100,
+      author: null,
+      created_at_i: now - 2500,
+      text: '', // deleted root parent!
+      children: [{
+        id: 6101,
+        author: 'istanbul_eng',
+        created_at_i: now - 2400,
+        text: 'İstanbul gateway latency dropped to 2ms.',
+        children: []
+      }]
+    }
+  ]
+};
+const searchablePreview = buildThreadPreview(
+  searchableTree,
+  { kids: [6004, 6003, 6005] },
+  null,
+  { objectID: '6000', author: 'op' },
+  now
+);
+const unicodeRanges = findCaseInsensitiveRanges('İstanbul gateway', 'gateway');
+const spanHits = searchLoadedComments(searchablePreview.searchEntries, 'open source c++20');
+const regexMetaHits = searchLoadedComments(searchablePreview.searchEntries, '[pdf]');
+const deepClampHits = searchLoadedComments(searchablePreview.searchEntries, 'io_uring');
+const authorOnlyHits = searchLoadedComments(searchablePreview.searchEntries, 'zig_maintainer');
+const hiddenHrefHits = searchLoadedComments(searchablePreview.searchEntries, 'hidden-gem-paper.pdf');
+const deletedRootDescHits = searchLoadedComments(searchablePreview.searchEntries, 'latency dropped');
+const replyTargetsPicked = pickReplyLookupRootIds(treeWithMakerAndLinks, { kids: [999999, 1020, 1018, 1002, 1005] }, now);
+// Regression checks: tall short-line code blocks clamp to <= 8 lines; bare Wayback links don't echo 'web.archive.org ·';
+// fresh <30m roots with only deleted children still demote in pickReplyLookupRootIds.
+const tallCodeSnippet = buildSearchMatchSnippet({
+  author: 'dev',
+  blocks: parseHnHtml(`<pre><code>${Array.from({ length: 18 }, (_, i) => `step_${i}()`).join('\n')}</code></pre>`),
+  hrefs: []
+}, 'step_10');
+const bareWaybackPreview = buildThreadPreview(
+  {
+    id: 7000,
+    author: 'op',
+    url: 'https://example.org/story',
+    children: [{
+      id: 7001,
+      author: 'archiver',
+      created_at_i: now - 600,
+      text: '<a href="https:&#x2F;&#x2F;web.archive.org&#x2F;web&#x2F;20261216004833&#x2F;https://example.org/other">https:&#x2F;&#x2F;web.archive.org...</a>',
+      children: []
+    }]
+  },
+  { kids: [7001] },
+  null,
+  { objectID: '7000', author: 'op', url: 'https://example.org/story' },
+  now
+);
+const freshWithDeletedChild = {
+  id: 8000,
+  children: Array.from({ length: 15 }, (_, i) => ({
+    id: 8001 + i,
+    author: `u_${i}`,
+    created_at_i: i === 14 ? now - 120 : now - 7200 + i * 60,
+    text: `Root ${i}`,
+    children: i === 14
+      ? [{ id: 8500, author: null, created_at_i: now - 60, text: '', children: [] }] // deleted child!
+      : (i === 2 ? [
+          { id: 8601, author: 'a', created_at_i: now - 3000, text: 'r1', children: [] },
+          { id: 8602, author: 'b', created_at_i: now - 2900, text: 'r2', children: [] }
+        ] : [])
+  }))
+};
+const pickedDeadChildParity = pickReplyLookupRootIds(freshWithDeletedChild, { kids: [8015, 8001, 8002, 8003] }, now);
+
+const inThreadSearchAccurate = small24.searchEntries.length === 0
+  && searchablePreview.loadedCommentCount === 25
+  && searchablePreview.searchEntries.length === 25
+  && searchablePreview.searchEntries[0].id === 6004 // preserves HN root order first
+  && unicodeRanges.length === 1 && 'İstanbul gateway'.slice(unicodeRanges[0][0], unicodeRanges[0][1]) === 'gateway'
+  && spanHits.length === 1 && spanHits[0].entry.id === 6003
+  && regexMetaHits.length === 1 && regexMetaHits[0].entry.id === 6003
+  && deepClampHits.length === 1 && deepClampHits[0].snippet.needsExpand === true
+  && deepClampHits[0].snippet.excerptBlocks[0].text.includes('io_uring')
+  && authorOnlyHits.length === 1 && authorOnlyHits[0].snippet.authorMatched === true
+  && hiddenHrefHits.length === 1 && hiddenHrefHits[0].snippet.matchedHref === 'https://example.org/very/deeply/nested/archive/directory/structure/2026/hidden-gem-paper.pdf'
+  && deletedRootDescHits.length === 1 && deletedRootDescHits[0].entry.id === 6101 && deletedRootDescHits[0].entry.parentContext.available === false
+  && replyTargetsPicked.length === 1 && replyTargetsPicked[0] === 1018
+  && tallCodeSnippet.needsExpand === true
+  && tallCodeSnippet.excerptBlocks[0].text.includes('step_10()')
+  && tallCodeSnippet.excerptBlocks[0].text.split('\n').length <= 10
+  && bareWaybackPreview.linksMentioned[0].excerpt === ''
+  && pickedDeadChildParity.includes(8003);
+
 console.log({
   morePoints,
   younger,
@@ -308,7 +622,12 @@ console.log({
   craftPenalizesTrenchesAtSameStats,
   craftRejectsMergedStubs,
   craftExcludesAskTell,
-  craftRescuesSilentGems
+  craftRescuesSilentGems,
+  previewSanitizerSafe,
+  archiveMirrorSafe,
+  previewJoinAccurate,
+  previewFallbacksAndClampsHold,
+  inThreadSearchAccurate
 });
 process.exit(ok
   && morePoints
@@ -334,4 +653,9 @@ process.exit(ok
   && craftPenalizesTrenchesAtSameStats
   && craftRejectsMergedStubs
   && craftExcludesAskTell
-  && craftRescuesSilentGems ? 0 : 1);
+  && craftRescuesSilentGems
+  && previewSanitizerSafe
+  && archiveMirrorSafe
+  && previewJoinAccurate
+  && previewFallbacksAndClampsHold
+  && inThreadSearchAccurate ? 0 : 1);
